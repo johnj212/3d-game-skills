@@ -18,6 +18,7 @@ Use a deterministic scene, seed, warm-up period, and movement path. Capture at l
 Where available, record:
 
 - Startup and asset-load time
+- Interior enter/exit and streaming time, room draw calls, and memory during repeated transitions
 - Frame-time percentiles over a sustained run
 - Draw calls and triangles
 - Texture sampler and shader limits

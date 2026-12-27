@@ -1,6 +1,6 @@
 # Fork and setup guide
 
-This repository is an AI-assisted game-building starter kit: a prompt, shared agent rules, repeatable skills, a small OpenStreetMap blockout builder, and its tests. It does **not** include a finished game, a selected engine, terrain data, or production-ready assets. Choose those for your game in `GAME_BRIEF.md`.
+This repository is an AI-assisted game-building starter kit: a prompt, shared agent rules, repeatable skills, small OpenStreetMap and floorplan generators, and their tests. It does **not** include a finished game, a selected engine, terrain data, or production-ready/imported interiors. Choose those for your game in `GAME_BRIEF.md`.
 
 ## Required to use this starter kit
 
@@ -10,7 +10,7 @@ This repository is an AI-assisted game-building starter kit: a prompt, shared ag
 - One supported AI coding tool: Codex, Antigravity, or Claude Code
 - Internet access only when downloading map data or installing/updating the AI tool
 
-The included map blockout builder and unit tests use only Python's standard library. No Python packages, Node.js, Blender, API key, or shell-specific setup is required for those checks. Overpass downloads do require an internet connection and remain subject to the public service's usage limits.
+The included generators, unit tests, and repository check script use only Python's standard library. No Python packages, Node.js, Blender, API key, or shell-specific setup is required for those checks. OSM downloads require an internet connection and remain subject to the public Overpass service's usage limits.
 
 ## Optional tools for the game fork
 
@@ -34,6 +34,12 @@ For an eventual no-build static project, Python's built-in server can serve file
 macOS:
 
 ```sh
+
+Windows PowerShell can also run the full check suite with:
+
+```powershell
+py -3 tools\check_starter.py
+```sh
 python3 -m http.server 8000
 ```
 
@@ -51,13 +57,12 @@ Open `http://localhost:8000/` in a WebGL 2-capable browser. The current skills r
 2. Open the fork root as the workspace in **one** coding agent.
 3. Read `AGENTS.md`, `SETUP.md`, `INITIAL_PROMPT.md`, and the relevant skill.
 4. Fill in `GAME_BRIEF.md`, then ask the agent to use it as the project brief and propose a playable vertical slice.
-5. Run the local checks:
+5. Run the local checks, or use `tools/check_starter.py` to run all checks together:
 
    macOS:
 
    ```sh
-   python3 -m unittest discover -s tools/tests -t .
-   python3 tools/sync_skills.py --check
+   python3 tools/check_starter.py
    ```
 
    Windows PowerShell:
@@ -82,6 +87,28 @@ Open `http://localhost:8000/` in a WebGL 2-capable browser. The current skills r
    ```
 
    This queries the public Overpass API. For repeatability and to avoid repeated downloads, save an Overpass JSON extract and pass it with `--input path/to/extract.json`.
+
+7. To create an engine-neutral floorplan for a home or a multi-unit apartment building:
+
+   macOS:
+
+   ```sh
+   python3 tools/generate_floorplans.py --id flats-01 --type apartments --width 18 --depth 18 --floors 5 --units-per-floor 4 --out build/flats.json
+   ```
+
+   Windows PowerShell:
+
+   ```powershell
+   py -3 tools\generate_floorplans.py --id flats-01 --type apartments --width 18 --depth 18 --floors 5 --units-per-floor 4 --out build\flats.json
+   ```
+
+   Batch generation accepts a `--spec` JSON file. The plan emits connected rooms, door/window opening metadata, and stair links. Export a selected layout to an OBJ blockout with wall/floor geometry and real door/window holes:
+
+   ```sh
+   python3 tools/export_floorplan_obj.py --input build/flats.json --building flats-01 --out build/flats-interior.obj
+   ```
+
+   On Windows, use `py -3 tools\export_floorplan_obj.py --input build\flats.json --building flats-01 --out build\flats-interior.obj`. The OBJ does not cut stairwell holes through floors. Floor openings, door interaction, walkable stairs, collision, streaming, and engine integration still need to be implemented and tested in the game.
 
 ## Use with Codex, Antigravity, or Claude Code
 

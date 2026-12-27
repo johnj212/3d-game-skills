@@ -32,6 +32,7 @@ Copy and complete this brief for each game fork. Keep project-specific choices h
 - Time of day, weather, season:
 - Art style and quality targets:
 - Required world detail (terrain, roads, houses/flats, interiors, foliage):
+- Which buildings are enterable, and what home/flat layouts, floor counts, shared areas, and interior detail are needed:
 - What should be procedural vs hand-authored:
 
 ## Technical choices

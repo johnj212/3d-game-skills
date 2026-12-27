@@ -15,13 +15,14 @@ Use the project's view or screenshot tooling. Capture:
 - Wide and close views
 - Day and night or high/low-light variants
 - Characters, vehicles, terrain, water, vegetation, architecture, and UI
+- Enterable interiors: entrance, representative rooms, stairs, window views, and exterior/interior transitions
 - Consecutive frames around the changed object or effect
 
 Keep large captures outside the repository unless the project explicitly tracks visual baselines.
 
 ## Review
 
-Mark issues that are visible and persistent: wrong scale, unnatural occlusion, floating or sunk objects, stretched textures, hard seams, popping, shimmer, bad shadowing, stiff animation, repeated structures, or lighting inconsistent with the scene.
+Mark issues that are visible and persistent: wrong scale, unnatural occlusion, floating or sunk objects, stretched textures, hard seams, popping, shimmer, bad shadowing, stiff animation, repeated structures, lighting leaks, door/window misalignment, or lighting inconsistent with the scene.
 
 Compare with the real-world or intended-art references. Fix the worst confirmed defect, recapture the same view, and repeat. If incremental tweaks fail, rebuild or replace the weak asset or system.
 

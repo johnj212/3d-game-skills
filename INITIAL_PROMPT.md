@@ -26,6 +26,7 @@ Before implementation, establish:
 - The setting and source references
 - Target browsers and target hardware
 - Required gameplay loop and missions
+- Which homes, flats, or other buildings are enterable, with their floorplan and traversal requirements
 - Technical stack and quality presets
 - Asset licence and credit requirements
 - Test, benchmark, and release procedures
@@ -49,6 +50,8 @@ Use the applicable repository skills:
 
 - `visual-check` for visible changes
 - `playtest` for gameplay, map, physics, vehicles, pedestrians, and missions
+- `interior-layouts` for enterable homes/flats, room graphs, doors, windows, stairs, and engine integration
+- Use the floorplan generator and OBJ exporter for rectangular home/flat blockouts; wire openings, stairs, collision, streaming, and interactions into the selected engine
 - `mobile-playtest` for touch, HUD, responsive layout, interruption, and quality changes
 - `performance-capture` for rendering and loading work
 - `rebuild-assets` for map data or generated models, textures, terrain, and runtime assets

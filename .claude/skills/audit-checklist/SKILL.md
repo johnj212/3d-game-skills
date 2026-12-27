@@ -17,6 +17,7 @@ Cover:
 - Quality presets and dynamic resolution
 - Loading, caching, asset size, and deployment
 - Simulation, traffic, pedestrians, missions, input, camera, and HUD
+- Interior room graphs, doors, traversal, collision, occlusion, and streaming for enterable buildings
 - Browser and device support
 - Unit, browser, visual, and controller tests
 - Generated assets and source/licence records

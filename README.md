@@ -15,6 +15,7 @@ The shared project rules are in [AGENTS.md](AGENTS.md). Shared agent skills are 
 - `visual-check`: inspect still frames and consecutive frames for visual and motion defects
 - `playtest`: play missions and game systems through browser automation
 - `input-controls`: implement a shared keyboard/mouse, touch, and gamepad input layer
+- `interior-layouts`: design connected, enterable home and apartment layouts
 - `mobile-playtest`: test touch, orientation, interrupts, HUD, and mobile performance
 - `performance-capture`: capture repeatable benchmark evidence
 - `rebuild-assets`: build map/asset blockouts and regenerate derived runtime assets
@@ -24,14 +25,13 @@ The shared project rules are in [AGENTS.md](AGENTS.md). Shared agent skills are 
 
 ## Quick check
 
-The OSM builder and tests need Python 3.10+ and no third-party packages:
+The included scripts and checks need Python 3.10+ and no third-party packages:
 
 ```sh
-python3 -m unittest discover -s tools/tests -t .
-python3 tools/sync_skills.py --check
+python3 tools/check_starter.py
 ```
 
-On Windows PowerShell use `py -3` instead of `python3`. The OSM generator is an initial road/building blockout only; the repository does not include a finished game engine or terrain package.
+On Windows PowerShell use `py -3 tools\check_starter.py`. The repository includes an OSM road/building blockout, home/flat floorplan JSON generator, and OBJ interior blockout exporter; it does not include a finished game engine, terrain package, or interactive interiors.
 
 ## Cross-platform map asset starter
 
@@ -50,6 +50,23 @@ py -3 tools\build_osm_assets.py --bbox 46.85,9.85,46.89,9.90 --out build\map
 ```
 
 See the skill for offline-input mode, tests, output files, map attribution, and the pipeline's limitations.
+
+## Interior floorplans
+
+Generate a single home, or a multi-floor apartment building. Layouts are checked for room connectivity and exported as engine-neutral JSON:
+
+```sh
+python3 tools/generate_floorplans.py --id house-01 --type home --width 10 --depth 11 --floors 2 --out build/house.json
+python3 tools/generate_floorplans.py --id flats-01 --type apartments --width 18 --depth 18 --floors 5 --units-per-floor 4 --out build/flats.json
+```
+
+On Windows PowerShell, use `py -3` and Windows-style output paths. For batch generation, provide a compact `--spec` JSON file. Export a selected plan to OBJ walls/floors with door and window openings:
+
+```sh
+python3 tools/export_floorplan_obj.py --input build/flats.json --building flats-01 --out build/flats-interior.obj
+```
+
+See the [`interior-layouts` skill](.agents/skills/interior-layouts/SKILL.md); this blockout does not cut stairwell holes through floors. The game still needs floor openings, interactive doors, walkable stairs, collision, streaming, and engine integration.
 
 ## Free hosting options
 

@@ -23,6 +23,7 @@ Where the project supports it, verify:
 - Vehicles, route following, collisions, damage, and recovery
 - Pedestrians and traffic for invalid positions or stuck actors
 - Input, camera, HUD, pause, save, load, arrest/death/reset, and return to control
+- Enterable buildings: exterior entry/exit, room routes, doors, wall/floor/ceiling collision, stairs, streaming, and mission-state preservation
 - Mission targets, rewards, timers, and failure conditions
 - Map placement for hidden objects, invalid spawn points, and inaccessible goals
 

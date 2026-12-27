@@ -22,24 +22,32 @@ This file is the canonical, tool-neutral project guide. Codex and Antigravity re
 - State what remains weak and what could not be tested. Do not claim real-device results from emulation.
 - Never commit credentials, personal access tokens, or private user data.
 
+## Efficient AI workflow
+
+- Load `GAME_BRIEF.md`, then only the one task-specific skill and relevant source/tests. Do not read every skill by default.
+- Search for the relevant symbols first and inspect narrow file ranges. Avoid pasting entire generated maps, meshes, logs, or dependency trees into context.
+- For asset work, give generators compact specs and ask for counts, bounds, graph checks, and selected previews instead of rereading full output.
+- Run `tools/check_starter.py` for repository checks; run only the affected game tests during development, then the relevant full checks before reporting.
+- Summarize decisions and verification briefly; do not repeat unchanged project documentation in every response.
+
 ## Asset builder boundaries
 
 `tools/build_osm_assets.py` is an optional OpenStreetMap blockout generator for building ways and roads. It is not a terrain, finished architecture, interiors, traffic, collision, or production GIS pipeline. Terrain, detail, and engine-specific export must be selected and implemented for each fork.
 
+`tools/generate_floorplans.py` produces connected, rectangular home/flat layout JSON; `tools/export_floorplan_obj.py` exports wall/floor blockouts with door/window openings. Neither provides game-engine collision, working doors, walkable stairs, streaming, or complete enterable-game behavior.
+
 ## Checks
 
-Run the portable asset checks:
+Run the portable repository checks:
 
 ```sh
-python3 -m unittest discover -s tools/tests -t .
-python3 tools/sync_skills.py --check
+python3 tools/check_starter.py
 ```
 
 On Windows PowerShell:
 
 ```powershell
-py -3 -m unittest discover -s tools\tests -t .
-py -3 tools\sync_skills.py --check
+py -3 tools\check_starter.py
 ```
 
 When changing a shared skill in `.agents/skills/`, update the Claude mirror:

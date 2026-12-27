@@ -14,7 +14,9 @@ Generated runtime assets are outputs, not source files. Treat the asset workflow
 5. Add project-specific materials, architectural detail, collision, LODs, and gameplay markers.
 6. Validate the generated world in-engine, then pack/export the runtime assets.
 
-The included `tools/build_osm_assets.py` is a dependency-free Python starter for turning OpenStreetMap road and building way geometry into OBJ blockout meshes. It is useful for a first map pass, not a complete production asset pipeline: it does not generate terrain, building interiors, windows, detailed roofs, textures, collision, or LODs. Extend it or replace parts with the target engine's GIS/import tooling as the project requires.
+The included `tools/build_osm_assets.py` is a dependency-free Python starter for turning OpenStreetMap road and building way geometry into OBJ blockout meshes. It is useful for a first map pass, not a complete production asset pipeline: it does not generate terrain, finished architecture, interior geometry, collision, or LODs.
+
+`tools/generate_floorplans.py` creates rectangular home or multi-flat floorplan JSON with room bounds, door/window opening metadata, stairs, and a connected traversal graph. It does not create engine meshes or make a building enterable by itself. Follow the `interior-layouts` skill to integrate plans into the selected game engine.
 
 ## Cross-platform starter
 
@@ -57,10 +59,10 @@ py -3 tools\build_osm_assets.py --input path\to\osm.json --bbox SOUTH,WEST,NORTH
 Run the cross-platform smoke/unit tests with:
 
 ```sh
-python3 -m unittest discover -s tools/tests -t .
+python3 tools/check_starter.py
 ```
 
-On Windows use `py -3 -m unittest discover -s tools\tests -t .`.
+On Windows use `py -3 tools\check_starter.py`.
 
 ## Before changing
 
