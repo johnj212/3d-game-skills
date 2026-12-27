@@ -68,6 +68,7 @@ Treat age and rating as design constraints, not as proof of legal age verificati
 - Elevation / terrain source and licence:
 - Asset sources and licence:
 - Downloaded or generated asset libraries/services, per-asset rights, attribution, and data/privacy limits:
+- Account/sign-in requirements for selected asset and compute services:
 - Data region and date/release:
 - Attribution location in game and repository:
 - Generator and export formats:

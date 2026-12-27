@@ -60,30 +60,45 @@ The initial brief now records intended age/content rating, story type, player sp
 
 ## Optional / experimental free asset resources
 
-These are optional suggestions, not required dependencies, and have **not been integrated or tested by this starter project**. No account was connected and no assets were downloaded, generated, imported, or used in a game test. Free-plan terms and asset licences can change; the limits below were checked against vendor pages on **2026-12-27**, not verified by exercising those services. Verify the linked terms and test each choice in your own project.
+These are optional suggestions, not required dependencies, and have **not been integrated or tested by this starter project**. No account was connected and no assets were downloaded, generated, imported, or used in a game test. Free-plan terms and asset licences can change; the limits below were checked against vendor pages on **2026-12-27**, not verified by exercising those services. “Free” means no charge for the stated offer; it does not necessarily mean unrestricted or commercially reusable. Verify the linked terms and test each choice in your own project.
 
-| Resource | Useful for | Cost and rights to check |
-|---|---|---|
-| [Poly Haven](https://polyhaven.com/license) | 3D models, textures, and HDRIs | Its library is CC0, including commercial use. |
-| [ambientCG](https://docs.ambientcg.com/license/) | Materials, textures, and models | Assets are CC0; attribution is optional. |
-| [Kenney](https://kenney.nl/support) | Game-ready props, UI, and asset packs | Asset-page packs are CC0; keep each downloaded pack's license file. |
-| [Blender](https://www.blender.org/) | Make, modify, optimize, and export original assets | Free local software; uses your machine's compute. See the optional `blender-assets` skill. |
-| [Meshy Free](https://www.meshy.ai/pricing) | Generate 3D models from prompts or images | Currently lists 100 monthly credits, up to 10 assets, and CC BY 4.0 licensing with attribution. |
-| [Tripo Free](https://www.tripo3d.ai/pricing) | Generate 3D models; free plan lists agent/MCP creation | Currently lists 200 monthly credits; free models are public and non-commercial, so do not use them in a commercial release without appropriate rights. |
+| Resource | Useful for / free offer | Sign-in needed? | Rights and limits |
+|---|---|---|---|
+| [Poly Haven](https://polyhaven.com/license) | 3D models, textures, and HDRIs; free library | No account for public downloads | CC0, including commercial use. |
+| [ambientCG](https://docs.ambientcg.com/license/) | Materials, textures, and models; free library | No account for public downloads | CC0; attribution is optional. |
+| [Kenney](https://kenney.nl/support) | Game-ready props, UI, and asset packs; free packs | No account for free downloads | Asset-page packs are CC0; keep each downloaded pack's license file. |
+| [itch.io game assets](https://itch.io/game-assets) | Free and paid asset packs | Varies by creator/download | Check the individual pack's license, attribution, and commercial-use terms; some downloads may require an account or payment. |
+| [OpenGameArt](https://opengameart.org/) | Community-created 2D/3D art, music, and sound | Usually no account for public downloads | Licenses vary by item (including CC, GPL, and public-domain options); follow its [license/credit guide](https://opengameart.org/content/faq). |
+| [Sketchfab downloads](https://sketchfab.com/features/gltf) | Downloadable 3D models | Free account generally required to download | Model licenses vary; confirm the individual model permits your intended use and attribution. |
+| [Godot Asset Library](https://godotengine.org/asset-library/asset) | Free Godot add-ons, tools, demos, and assets | Usually no account for public entries | Engine-specific; each entry has its own license and compatibility. |
+| [Blender](https://www.blender.org/) | Make, modify, optimize, and export original assets | No account to download/use locally | Free local software; uses your machine's compute. See the optional `blender-assets` skill. |
+| [Meshy Free](https://www.meshy.ai/pricing) | Generate 3D models from prompts or images | Account required | Currently lists 100 monthly credits, up to 10 assets, and CC BY 4.0 licensing with attribution. |
+| [Tripo Free](https://www.tripo3d.ai/pricing) | Generate 3D models; free plan lists agent/MCP creation | Account required | Currently lists 200 monthly credits; free models are public and non-commercial, so do not use them in a commercial release without appropriate rights. |
 
 Treat generated meshes as drafts: inspect scale, topology, UVs, materials, collisions, and target-device cost, then clean them up and test them in the game. Record the source, asset ID, licence, attribution, and date in the project's asset manifest. Do not upload private or unreleased material to an asset-generation service unless its access and data terms have been approved.
+
+### Public GitHub projects with game assets or code
+
+Public repositories can generally be browsed, cloned, or downloaded without signing in; a GitHub account is needed to fork, push, or contribute. These are references or sample assets, not complete game starters:
+
+| Project | Useful for | Free access and license notes |
+|---|---|---|
+| [three.js](https://github.com/mrdoob/three.js) | Browser-based 3D renderer, examples, loaders, and rendering patterns | Public code is MIT; check licenses for individual example media/assets. |
+| [Godot demo projects](https://github.com/godotengine/godot-demo-projects) | Small 2D/3D gameplay examples and templates | Public repo; demos are MIT-licensed, but confirm bundled asset notices and use the matching Godot version. |
+| [Khronos glTF Sample Assets](https://github.com/KhronosGroup/glTF-Sample-Assets) | Sample models for testing model import, materials, animation, and glTF features | Public downloads; each model has its own license and credit requirements. Best treated as importer/test assets unless its individual license permits game release. |
+| [OSM2World](https://github.com/tordanik/OSM2World) | Convert OpenStreetMap data to 3D glTF/GLB/OBJ output | Public MIT-licensed code; underlying OSM data has separate ODbL/attribution requirements. Output is a starting blockout, not finished game art. |
 
 ## Optional / experimental hosted compute for builds and assets
 
 These are possible alternatives for tests, development environments, or bounded data/asset jobs; none is configured or integration-tested here. They are not interchangeable, and hosted AI/model inference is not a general-purpose build runner.
 
-| Service | Useful for | Free allowance and limits |
-|---|---|---|
-| [GitHub Actions](https://docs.github.com/en/actions/how-tos/write-workflows/choose-where-workflows-run/choose-the-runner-for-a-job) | CI tests and builds | Standard hosted runners are free and unlimited for public repositories. Private repository compute uses the owner's plan allowance and may incur charges after it is used. This starter repository is private; do not make a game public just to obtain free runner time. |
-| [GitLab CI](https://docs.gitlab.com/ci/pipelines/compute_minutes/) | An alternative hosted CI runner | GitLab.com Free namespaces currently include 400 compute minutes/month; runner type and size affect consumption, and parallel jobs add together. |
-| [GitHub Codespaces](https://docs.github.com/en/billing/concepts/product-billing/github-codespaces) | A remote development machine for tests, builds, and small asset jobs | Personal GitHub Free accounts currently include 120 compute hours and 15 GB-month storage. Organization accounts do not get that personal free quota; Codespaces usage is separate from AI model quotas. |
-| [Google Colab](https://research.google.com/colaboratory/faq.html) | Interactive notebook tasks, including some data preparation and GPU/TPU experiments | Free compute is variable, not guaranteed, and runtimes are ephemeral. Its free managed runtime is not for distributed workers, remote-control services, or persistent unattended CI. |
-| [Cloudflare Workers AI](https://developers.cloudflare.com/workers-ai/platform/pricing/) | A small custom model-inference feature or asset helper | Currently lists 10,000 Neurons/day free. This is model inference, not general CPU/GPU time for builds or Blender renders; some models require paid billing. |
+| Service | Useful for | Sign-in needed? | Free allowance and limits |
+|---|---|---|---|
+| [GitHub Actions](https://docs.github.com/en/actions/how-tos/write-workflows/choose-where-workflows-run/choose-the-runner-for-a-job) | CI tests and builds | GitHub account and repository write/workflow permissions | Standard hosted runners are free and unlimited for public repositories. Private repository compute uses the owner's plan allowance and may incur charges after it is used. This starter repository is private; do not make a game public just to obtain free runner time. |
+| [GitLab CI](https://docs.gitlab.com/ci/pipelines/compute_minutes/) | An alternative hosted CI runner | GitLab account and project | GitLab.com Free namespaces currently include 400 compute minutes/month; runner type and size affect consumption, and parallel jobs add together. |
+| [GitHub Codespaces](https://docs.github.com/en/billing/concepts/product-billing/github-codespaces) | A remote development machine for tests, builds, and small asset jobs | GitHub account | Personal GitHub Free accounts currently include 120 compute hours and 15 GB-month storage. Organization accounts do not get that personal free quota; Codespaces usage is separate from AI model quotas. |
+| [Google Colab](https://research.google.com/colaboratory/faq.html) | Interactive notebook tasks, including some data preparation and GPU/TPU experiments | Google account | Free compute is variable, not guaranteed, and runtimes are ephemeral. Its free managed runtime is not for distributed workers, remote-control services, or persistent unattended CI. |
+| [Cloudflare Workers AI](https://developers.cloudflare.com/workers-ai/platform/pricing/) | A small custom model-inference feature or asset helper | Cloudflare account | Currently lists 10,000 Neurons/day free. This is model inference, not general CPU/GPU time for builds or Blender renders; some models require paid billing. |
 
 Prefer local tests or a small Linux CI job for routine changes. Trial any hosted option with a small, non-sensitive task first; check usage before launching large renders or asset batches, and label CI as pending if capacity is unavailable. Free limits and eligibility may change; the service owner should confirm current pricing, terms, and data handling before connecting a private game repository.
 

@@ -27,7 +27,7 @@ Document exact versions and install steps in the fork's own `GAME_BRIEF.md` or R
 
 Blender is intentionally not a base dependency. If the brief selects Blender-based generation, follow the optional [`blender-assets` skill](.agents/skills/blender-assets/SKILL.md), pin a compatible Blender version, and run generation through Blender's bundled Python (for example, `blender --background --python tools/blender/build_asset.py`). Do not assume a system Python can import `bpy`, and do not install Blender's binary Python module into the starter kit just to run its checks.
 
-For optional hosted compute and ready-made/generated art, see the [experimental asset resources and compute table in the README](README.md#optional--experimental-free-asset-resources). These suggestions are not setup prerequisites and have not been integrated or tested by this starter project. Check the current free quota, licence, attribution, privacy, and commercial-use terms before connecting a private game or spending a monthly allowance.
+For optional hosted compute and ready-made/generated art, see the [experimental asset resources and compute table in the README](README.md#optional--experimental-free-asset-resources). The tables list whether an account is needed and the current free offer. These suggestions are not setup prerequisites and have not been integrated or tested by this starter project. Check the current free quota, licence, attribution, privacy, and commercial-use terms before connecting a private game or spending a monthly allowance.
 
 ### Suggested default for a browser game
 
