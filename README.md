@@ -58,6 +58,35 @@ Blender is optional and is not required by the starter checks. The Klosters refe
 
 The initial brief now records intended age/content rating, story type, player spawn, first playable map footprint, NPC needs, AI/compute budgets, and requested tool permissions. Before a long unattended run, ask for an itemized, least-privilege permission plan, explicit auto-approval choices where supported, and time/iteration limits. The `ai-orchestration` skill also explains how to checkpoint and resume if AI quotas or GitHub runner capacity run out, without blind retries or unapproved paid fallbacks. Build a compact, tested vertical slice first, then expand in deliberate phases. Use `narrative-design` and `npc-simulation` when those systems are in scope; use `ai-orchestration` to decide if parallel workers are worth their context and integration cost.
 
+## Optional / experimental free asset resources
+
+These are optional suggestions, not required dependencies, and have **not been integrated or tested by this starter project**. No account was connected and no assets were downloaded, generated, imported, or used in a game test. Free-plan terms and asset licences can change; the limits below were checked against vendor pages on **2026-12-27**, not verified by exercising those services. Verify the linked terms and test each choice in your own project.
+
+| Resource | Useful for | Cost and rights to check |
+|---|---|---|
+| [Poly Haven](https://polyhaven.com/license) | 3D models, textures, and HDRIs | Its library is CC0, including commercial use. |
+| [ambientCG](https://docs.ambientcg.com/license/) | Materials, textures, and models | Assets are CC0; attribution is optional. |
+| [Kenney](https://kenney.nl/support) | Game-ready props, UI, and asset packs | Asset-page packs are CC0; keep each downloaded pack's license file. |
+| [Blender](https://www.blender.org/) | Make, modify, optimize, and export original assets | Free local software; uses your machine's compute. See the optional `blender-assets` skill. |
+| [Meshy Free](https://www.meshy.ai/pricing) | Generate 3D models from prompts or images | Currently lists 100 monthly credits, up to 10 assets, and CC BY 4.0 licensing with attribution. |
+| [Tripo Free](https://www.tripo3d.ai/pricing) | Generate 3D models; free plan lists agent/MCP creation | Currently lists 200 monthly credits; free models are public and non-commercial, so do not use them in a commercial release without appropriate rights. |
+
+Treat generated meshes as drafts: inspect scale, topology, UVs, materials, collisions, and target-device cost, then clean them up and test them in the game. Record the source, asset ID, licence, attribution, and date in the project's asset manifest. Do not upload private or unreleased material to an asset-generation service unless its access and data terms have been approved.
+
+## Optional / experimental hosted compute for builds and assets
+
+These are possible alternatives for tests, development environments, or bounded data/asset jobs; none is configured or integration-tested here. They are not interchangeable, and hosted AI/model inference is not a general-purpose build runner.
+
+| Service | Useful for | Free allowance and limits |
+|---|---|---|
+| [GitHub Actions](https://docs.github.com/en/actions/how-tos/write-workflows/choose-where-workflows-run/choose-the-runner-for-a-job) | CI tests and builds | Standard hosted runners are free and unlimited for public repositories. Private repository compute uses the owner's plan allowance and may incur charges after it is used. This starter repository is private; do not make a game public just to obtain free runner time. |
+| [GitLab CI](https://docs.gitlab.com/ci/pipelines/compute_minutes/) | An alternative hosted CI runner | GitLab.com Free namespaces currently include 400 compute minutes/month; runner type and size affect consumption, and parallel jobs add together. |
+| [GitHub Codespaces](https://docs.github.com/en/billing/concepts/product-billing/github-codespaces) | A remote development machine for tests, builds, and small asset jobs | Personal GitHub Free accounts currently include 120 compute hours and 15 GB-month storage. Organization accounts do not get that personal free quota; Codespaces usage is separate from AI model quotas. |
+| [Google Colab](https://research.google.com/colaboratory/faq.html) | Interactive notebook tasks, including some data preparation and GPU/TPU experiments | Free compute is variable, not guaranteed, and runtimes are ephemeral. Its free managed runtime is not for distributed workers, remote-control services, or persistent unattended CI. |
+| [Cloudflare Workers AI](https://developers.cloudflare.com/workers-ai/platform/pricing/) | A small custom model-inference feature or asset helper | Currently lists 10,000 Neurons/day free. This is model inference, not general CPU/GPU time for builds or Blender renders; some models require paid billing. |
+
+Prefer local tests or a small Linux CI job for routine changes. Trial any hosted option with a small, non-sensitive task first; check usage before launching large renders or asset batches, and label CI as pending if capacity is unavailable. Free limits and eligibility may change; the service owner should confirm current pricing, terms, and data handling before connecting a private game repository.
+
 ## Cross-platform map asset starter
 
 The [`rebuild-assets` skill](.claude/skills/rebuild-assets/SKILL.md) now includes a Python starter that downloads bounded OpenStreetMap building/road geometry and exports OBJ blockout meshes. It uses only Python's standard library and runs on Windows and macOS. It is a starting point for a map pipeline, not a complete terrain or finished-building generator.

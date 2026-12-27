@@ -67,6 +67,7 @@ Treat age and rating as design constraints, not as proof of legal age verificati
 - Map data provider and licence:
 - Elevation / terrain source and licence:
 - Asset sources and licence:
+- Downloaded or generated asset libraries/services, per-asset rights, attribution, and data/privacy limits:
 - Data region and date/release:
 - Attribution location in game and repository:
 - Generator and export formats:
@@ -99,6 +100,7 @@ Treat age and rating as design constraints, not as proof of legal age verificati
 - AI rate/hourly limits and known reset time (or mark unknown):
 - Preapproved fallback AI model/tool if the primary quota is exhausted, and which project data it may receive:
 - GitHub Actions minutes, runner availability, or other hosted-compute constraints (or mark unknown):
+- Approved alternate CI/development/asset compute services and their quotas:
 - Local compute/time limits for builds, renders, asset generation, and tests:
 - What should the AI do if a token, rate, time, or runner limit is reached:
 - Which equivalent local checks may replace unavailable hosted CI, and what must remain marked unverified:
