@@ -17,6 +17,7 @@ Copy and complete this brief for each game fork. Keep project-specific choices h
 - Core gameplay loop:
 - Missions / activities:
 - Multiplayer or single-player:
+- Input: keyboard/mouse, touch layout, controller types, remapping/accessibility:
 
 ## Visual direction
 

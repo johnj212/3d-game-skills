@@ -48,6 +48,8 @@ When changing a shared skill in `.agents/skills/`, update the Claude mirror:
 python3 tools/sync_skills.py
 ```
 
+For input changes, use `input-controls` to implement device-independent actions and `mobile-playtest` to verify touch and real mobile/controller behavior.
+
 ## Agent skill format
 
 `.agents/skills/<skill-name>/SKILL.md` is the canonical copy for Codex and Antigravity. `.claude/skills/<skill-name>/SKILL.md` mirrors it for Claude Code. Run `tools/sync_skills.py --check` to detect drift.

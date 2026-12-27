@@ -14,6 +14,7 @@ The shared project rules are in [AGENTS.md](AGENTS.md). Shared agent skills are 
 
 - `visual-check`: inspect still frames and consecutive frames for visual and motion defects
 - `playtest`: play missions and game systems through browser automation
+- `input-controls`: implement a shared keyboard/mouse, touch, and gamepad input layer
 - `mobile-playtest`: test touch, orientation, interrupts, HUD, and mobile performance
 - `performance-capture`: capture repeatable benchmark evidence
 - `rebuild-assets`: build map/asset blockouts and regenerate derived runtime assets
