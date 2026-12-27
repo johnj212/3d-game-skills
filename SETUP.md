@@ -52,7 +52,7 @@ Open `http://localhost:8000/` in a WebGL 2-capable browser. The current skills r
 1. Fork this repository on GitHub and clone your fork.
 2. Open the fork root as the workspace in **one** coding agent.
 3. Read `AGENTS.md`, `SETUP.md`, `INITIAL_PROMPT.md`, and the relevant skill.
-4. Fill in `GAME_BRIEF.md` (including age/content rating, story type, player start, first map size, NPC needs, and an AI session budget), then ask the agent to use it as the project brief and propose a small playable vertical slice. Defer map/story expansion until that slice works.
+4. Fill in `GAME_BRIEF.md` (including age/content rating, story type, player start, first map size, NPC needs, AI session budget, and permissions). Before implementation, have the agent present an itemized permission request for the planned slice: workspace paths, commands, network hosts, browser/local services, installs, and Git actions. Choose which specific capabilities are interactive or auto-approved if the tool supports it; set a maximum unattended duration/iteration count and stop conditions. Defer map/story expansion until the slice works.
 5. Run the local checks, or use `tools/check_starter.py` to run all checks together:
 
    macOS:

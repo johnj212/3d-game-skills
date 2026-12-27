@@ -77,6 +77,15 @@ Treat age and rating as design constraints, not as proof of legal age verificati
 - Install / first-run commands for Windows:
 - Install / first-run commands for macOS:
 - Optional asset tools (for example Blender), why they are needed, and exact versions:
+- Project paths the AI may read or edit:
+- Commands/builds/tests the AI may run automatically:
+- Network hosts or data providers the AI may contact:
+- Browser automation or local services the AI may start:
+- Package/tool installation permissions needed, if any:
+- Git permissions: read, branch, commit, push, deploy (choose each explicitly):
+- Which of these actions may use the AI tool's auto-approval feature, if available:
+- Which actions must always pause for individual approval:
+- Maximum unattended run duration, tool-call/iteration budget, and stop conditions:
 - Tests and browser checks:
 - Visual review views:
 - Asset size / deployment limits:
@@ -85,6 +94,8 @@ Treat age and rating as design constraints, not as proof of legal age verificati
 ## AI workflow and project growth
 
 - Session or token budget, if the chosen AI tool exposes one:
+- Permission plan: requested capabilities, purpose, exact scope, and approval choice for each:
+- May the AI continue unattended for a bounded task after this permission plan is approved?
 - Which tasks need a stronger primary model, and which bounded tasks can use a lower-cost model:
 - When should work be delegated in parallel, and what is the maximum useful number of workers:
 - What evidence should be saved as concise handoffs between sessions:

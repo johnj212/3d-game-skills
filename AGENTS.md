@@ -21,6 +21,9 @@ This file is the canonical, tool-neutral project guide. Codex and Antigravity re
 - Test behavior, render affected views, inspect consecutive frames for visual changes, and play affected flows.
 - State what remains weak and what could not be tested. Do not claim real-device results from emulation.
 - Never commit credentials, personal access tokens, or private user data.
+- Before the first implementation run, summarize the planned task and request only the permissions it actually needs. Ask separately about workspace read/write, exact commands, named network hosts, local browser/server tools, package installs, and Git operations. Explain each permission's purpose and scope.
+- If the AI platform supports auto-approval, ask which specific low-risk actions may be auto-approved. Never request or imply blanket approval. Keep destructive actions, workspace-external access, credential handling, external services, publishing/deployment, and permission escalation individually approved unless the user grants a precise exception.
+- Long unattended work requires explicit user approval of a bounded task, permission allowlist, time/iteration budget, and stop conditions. Stop when any limit is reached; if the platform cannot enforce a requested limit or auto-approval scope, say so and use interactive approvals rather than claiming it is enforced.
 
 ## Efficient AI workflow
 
@@ -33,6 +36,7 @@ This file is the canonical, tool-neutral project guide. Codex and Antigravity re
 - Use the main agent/model as the coordinator when the platform supports routing. It should choose the lowest-cost model and reasoning effort that can do each task reliably, escalating for ambiguous architecture, difficult debugging, safety/content review, or final integration.
 - Fan out only independent, bounded tasks when parallel work will save time or provide a genuinely fresh critique. Prefer a small number of workers (normally no more than two); give each an exact scope, expected output, and stop condition. Avoid duplicate repository scans, overlapping edits, and delegating a single continuous trace. Integrate and verify all results in the main context.
 - Treat model routing and worker limits as suggestions when a tool does not expose those controls; never imply that a model tier or token budget was enforced if it was not.
+- Do not treat a permission prompt as a formality: obtain the user's explicit choice for every requested capability before using it. If the task or required permission scope changes, pause and request approval for the change.
 - When a new need recurs, update the smallest applicable skill or script and its focused test. Do not create a new skill for a one-off task; synchronize the Claude mirror and update the skill index when a reusable workflow is added.
 
 ## Asset builder boundaries

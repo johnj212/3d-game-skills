@@ -39,7 +39,7 @@ On Windows PowerShell use `py -3 tools\check_starter.py`. The repository include
 
 Blender is optional and is not required by the starter checks. The Klosters reference project used Blender's Python API (`bpy`) for generated cars, people, and trees; see [`blender-assets`](.agents/skills/blender-assets/SKILL.md) for a portable, opt-in workflow. Install Blender only if the chosen game needs it.
 
-The initial brief now records intended age/content rating, story type, player spawn, and the first playable map footprint. It also captures NPC needs and an AI session budget. Build a compact, tested vertical slice first, then expand in deliberate phases. Use `narrative-design` and `npc-simulation` when those systems are in scope; use `ai-orchestration` to decide if parallel workers are worth their context and integration cost.
+The initial brief now records intended age/content rating, story type, player spawn, first playable map footprint, NPC needs, AI session budget, and requested tool permissions. Before a long unattended run, ask for an itemized, least-privilege permission plan, explicit auto-approval choices where supported, and time/iteration limits. Build a compact, tested vertical slice first, then expand in deliberate phases. Use `narrative-design` and `npc-simulation` when those systems are in scope; use `ai-orchestration` to decide if parallel workers are worth their context and integration cost.
 
 ## Cross-platform map asset starter
 

@@ -7,6 +7,15 @@ description: Plan token-efficient, multi-session AI game-development work and de
 
 Use this skill when a task spans multiple sessions, has independent workstreams, approaches a context/token limit, or may benefit from model routing or a parallel critique.
 
+## Permission and autonomy setup
+
+- Before implementation, summarize the planned slice and ask for an itemized permission plan covering only required capabilities: workspace paths, exact commands, named network hosts, local servers/browser automation, optional installs, and Git actions.
+- For every capability, state its purpose, scope, and whether it can be avoided. Ask whether the user wants it handled interactively or auto-approved if the platform supports that exact scope.
+- Request the user's explicit approval for a bounded unattended run, including allowed actions, maximum duration or iteration/tool-call budget, and stop conditions. An unanswered field or general enthusiasm is not permission; only explicit choices in the permission plan count.
+- Use least privilege. Never request blanket auto-approval. Keep destructive actions, access outside the workspace, credentials, external services, publishing/deployment, and permission escalation behind individual approval unless the user explicitly grants a narrow, specific exception.
+- If the platform cannot enforce auto-approval scope or runtime limits, state that clearly and continue with interactive approval. Never bypass permission prompts or claim a run can continue unattended when the tool cannot do so.
+- Reconfirm if the task, paths, command classes, network hosts, or side effects exceed the approved plan.
+
 ## Choose the smallest effective workflow
 
 1. Read the game brief, root agent instructions, and only skills relevant to the current work.
@@ -34,4 +43,4 @@ Use this skill when a task spans multiple sessions, has independent workstreams,
 
 ## Report
 
-State which work was delegated and why, any model/effort controls actually used, the checks that verified integration, and relevant context/token constraints or tool limitations.
+State which permissions and auto-approval controls were actually granted and available, the approved run limits, work delegated and why, model/effort controls actually used, checks that verified integration, and relevant context/token constraints or tool limitations.

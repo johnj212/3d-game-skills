@@ -8,6 +8,10 @@ The intended audience is [PLAYER AGE RANGE / REGION / CONTENT RATING]. The tone 
 
 The story type is [STORY TYPE OR NONE]. The central premise is [PREMISE], with [KEY CHARACTERS / RELATIONSHIPS / CHOICES]. The player goals are [GOALS]. The primary vehicle and movement types are [MOVEMENT]. The game should feel as impressive as a professional commercial 3D game production, while remaining achievable as a maintainable project.
 
+Before implementation, review the planned first slice and ask me for a concise, itemized permission plan. Include only the capabilities this plan needs: workspace paths to read/write, exact build/test or shell commands, named network hosts, local servers/browser automation, optional package/tool installs, and Git actions (branch, commit, push, deploy). For each, state its purpose and scope, then ask whether it may be used interactively or auto-approved if my AI tool supports that choice. Also ask for an unattended time/iteration budget and stop conditions.
+
+Do not request blanket auto-approval or broader access than the plan needs. Keep destructive operations, access outside the workspace, credentials, external services, publishing/deployment, and permission changes behind individual explicit approval unless I specifically approve a narrow action. If a requested capability is unavailable or I decline it, continue with the available permissions and report the limitation; never bypass the tool's permission system. Only run for an extended period after I approve the bounded task, permission list, time budget, and stop conditions.
+
 You have enough time to study references, create an end-to-end playable vertical slice, then spend most of the work looking at the result and improving it.
 
 ## Quality bar
@@ -40,6 +44,7 @@ Before implementation, establish:
 - Test, benchmark, and release procedures
 - Optional asset tools such as Blender, with exact versions and a reason to install them
 - AI session/token budget and rules for model/effort selection or parallel delegation, when supported by the chosen tool
+- An itemized permission plan for file, command, network, browser, installation, and Git capabilities, plus explicit auto-approval choices and bounded unattended-run limits
 
 ## Engineering principles
 
