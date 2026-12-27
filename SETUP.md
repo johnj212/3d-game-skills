@@ -150,6 +150,8 @@ python3 tools/sync_skills.py --check
 
 On Windows, replace `python3` with `py -3`. See the current official [Codex instructions](https://developers.openai.com/codex/guides/agents-md/), [Codex skills](https://developers.openai.com/codex/skills/), [Antigravity rules](https://antigravity.google/docs/rules/), [Antigravity skills](https://antigravity.google/docs/skills/), [Claude Code memory](https://code.claude.com/docs/en/memory), and [Claude Code skills](https://code.claude.com/docs/en/skills).
 
+Some coding-tool sessions also provide global or built-in skills for planning, brainstorming, debugging, handoffs, browser automation, or skill authoring. These are optional and are not installed by this starter. Use them when available, but keep the project's own instructions and skills sufficient to complete the workflow in Codex, Antigravity, or Claude Code.
+
 ## Privacy and credentials
 
 - Do not put API keys or account credentials in prompts, game assets, or tracked config. Use each agent's secure sign-in and environment variables for any game service.

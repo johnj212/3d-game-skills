@@ -22,6 +22,7 @@ This file is the canonical, tool-neutral project guide. Codex and Antigravity re
 - Do not hand-edit generated assets; update the generator and rebuild.
 - Keep paths and scripts portable across Windows and macOS. Prefer Python `pathlib` and argument arrays; do not assume Bash, GNU utilities, or executable file permissions.
 - Surface failed downloads, missing tools, and failed checks. Do not silently substitute empty output or pretend an operation succeeded.
+- When debugging, reproduce the failure with the smallest useful case, capture the exact error and relevant state, trace the root cause before editing, make a focused fix, and add a regression check when appropriate. Do not weaken a valid test to hide the failure.
 - Test behavior, render affected views, inspect consecutive frames for visual changes, and play affected flows.
 - State what remains weak and what could not be tested. Do not claim real-device results from emulation.
 - Never commit credentials, personal access tokens, or private user data.
@@ -35,6 +36,7 @@ This file is the canonical, tool-neutral project guide. Codex and Antigravity re
 ## Efficient AI workflow
 
 - Load `GAME_BRIEF.md`, then only the one task-specific skill and relevant source/tests. Do not read every skill by default.
+- The repository's `.agents/skills/` and `.claude/skills/` are the portable source of truth. Global or built-in agent skills may supplement planning, brainstorming, debugging, handoff, browser automation, or skill authoring, but may be unavailable in another tool or session. Never make a task depend on them; follow the repository workflow when they are absent. Do not copy a global skill into this shared kit unless its licence and portability are clear.
 - Search for the relevant symbols first and inspect narrow file ranges. Avoid pasting entire generated maps, meshes, logs, or dependency trees into context.
 - For asset work, give generators compact specs and ask for counts, bounds, graph checks, and selected previews instead of rereading full output.
 - Run `tools/check_starter.py` for repository checks; run only the affected game tests during development, then the relevant full checks before reporting.
