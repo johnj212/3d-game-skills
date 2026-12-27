@@ -24,6 +24,7 @@ Cover:
 - Unit, browser, visual, and controller tests
 - Generated assets and source/licence records
 - Startup/developer prerequisites, optional heavy tools, first-playable-slice scope, and AI context/model-routing assumptions when relevant
+- Available/unknown hosted runner quotas, CI queue state, local fallback checks, and any verification deferred for resource limits
 - Release and rollback procedures
 
 ## Verify

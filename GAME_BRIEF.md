@@ -94,6 +94,12 @@ Treat age and rating as design constraints, not as proof of legal age verificati
 ## AI workflow and project growth
 
 - Session or token budget, if the chosen AI tool exposes one:
+- AI rate/hourly limits and known reset time (or mark unknown):
+- Preapproved fallback AI model/tool if the primary quota is exhausted, and which project data it may receive:
+- GitHub Actions minutes, runner availability, or other hosted-compute constraints (or mark unknown):
+- Local compute/time limits for builds, renders, asset generation, and tests:
+- What should the AI do if a token, rate, time, or runner limit is reached:
+- Which equivalent local checks may replace unavailable hosted CI, and what must remain marked unverified:
 - Permission plan: requested capabilities, purpose, exact scope, and approval choice for each:
 - May the AI continue unattended for a bounded task after this permission plan is approved?
 - Which tasks need a stronger primary model, and which bounded tasks can use a lower-cost model:

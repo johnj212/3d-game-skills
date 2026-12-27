@@ -12,6 +12,8 @@ Before implementation, review the planned first slice and ask me for a concise, 
 
 Do not request blanket auto-approval or broader access than the plan needs. Keep destructive operations, access outside the workspace, credentials, external services, publishing/deployment, and permission changes behind individual explicit approval unless I specifically approve a narrow action. If a requested capability is unavailable or I decline it, continue with the available permissions and report the limitation; never bypass the tool's permission system. Only run for an extended period after I approve the bounded task, permission list, time budget, and stop conditions.
 
+Before a long task, check any visible AI token/context, rate/hourly, GitHub Actions runner/minute, and local compute limits; state which limits cannot be observed. Split work into small checkpoints and reserve enough budget for focused tests and a concise handoff. If a limit is near or reached, stop launching expensive work, preserve the current branch/worktree, record completed work and exact next steps, and resume only when capacity is available or I approve a fallback. Use a different AI tool/provider or paid runner only if I preapprove it and specify what project data may be shared. Do not blindly rerun queued/failed jobs or claim an unrun remote check passed. If hosted CI is unavailable, run equivalent local checks where possible and label remote CI as pending/unverified.
+
 You have enough time to study references, create an end-to-end playable vertical slice, then spend most of the work looking at the result and improving it.
 
 ## Quality bar
@@ -45,6 +47,7 @@ Before implementation, establish:
 - Optional asset tools such as Blender, with exact versions and a reason to install them
 - AI session/token budget and rules for model/effort selection or parallel delegation, when supported by the chosen tool
 - An itemized permission plan for file, command, network, browser, installation, and Git capabilities, plus explicit auto-approval choices and bounded unattended-run limits
+- Known or unknown AI quota, hourly/rate, GitHub runner/minute, and local compute constraints, with a graceful stop/resume and local-verification plan
 
 ## Engineering principles
 

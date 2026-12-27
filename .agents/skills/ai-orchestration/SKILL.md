@@ -16,6 +16,16 @@ Use this skill when a task spans multiple sessions, has independent workstreams,
 - If the platform cannot enforce auto-approval scope or runtime limits, state that clearly and continue with interactive approval. Never bypass permission prompts or claim a run can continue unattended when the tool cannot do so.
 - Reconfirm if the task, paths, command classes, network hosts, or side effects exceed the approved plan.
 
+## Handle quota and compute limits gracefully
+
+- Before lengthy work, check only limits the selected tools expose: AI context/token budget, message or rate limits, hourly/session caps, GitHub Actions runner/queue/minute status, and local compute/time. Record hidden or unknown limits as unknown; do not infer billing or reset details.
+- Split the task into short milestones with a verifiable result. Reserve budget for targeted tests, a clean worktree/status check, and a concise resume handoff instead of using every available token or minute on implementation.
+- If a context, token, rate, or time limit is near, stop starting large renders, asset rebuilds, broad scans, or new delegated work. Finish a safe atomic edit if practical, run the smallest valuable local check, and capture completed work, changed paths, exact check results, open issues, and the next command.
+- If AI capacity is exhausted, pause rather than repeatedly retrying or switching without approval. Honor documented `Retry-After` or reset guidance. A fallback model/tool may be used only if the user preapproved that fallback and the project data it may receive; otherwise wait for reset or ask.
+- For GitHub Actions, distinguish a queued runner from a failed job or exhausted minutes. Use bounded waits and documented retry/backoff; do not create rerun loops. If runners/minutes are unavailable, run equivalent local checks where possible, leave remote CI clearly marked pending/unverified, and resume after capacity returns or after the user approves a specific alternative.
+- Never switch to paid/third-party compute, reduce required test coverage, or report success for checks that did not run without explicit authorization and clear disclosure.
+- If execution stops unexpectedly, inspect the existing branch and worktree before continuing. Resume from the last verified checkpoint; do not replay completed work or overwrite partial user changes.
+
 ## Choose the smallest effective workflow
 
 1. Read the game brief, root agent instructions, and only skills relevant to the current work.
@@ -43,4 +53,4 @@ Use this skill when a task spans multiple sessions, has independent workstreams,
 
 ## Report
 
-State which permissions and auto-approval controls were actually granted and available, the approved run limits, work delegated and why, model/effort controls actually used, checks that verified integration, and relevant context/token constraints or tool limitations.
+State which permissions and auto-approval controls were actually granted and available, the approved run limits, observable or unknown AI/compute quotas, work delegated and why, model/effort controls actually used, checks that verified integration, and any checks deferred because capacity ran out.
