@@ -19,6 +19,13 @@ Copy and complete this brief for each game fork. Keep project-specific choices h
 - Multiplayer or single-player:
 - Input: keyboard/mouse, touch layout, controller types, remapping/accessibility:
 
+## Audience and target platforms
+
+- Which platforms should this game support? Choose any: desktop browser (Windows/macOS/Linux), mobile phone browser (Android/iPhone), tablet browser (including iPad), all of these, or other:
+- Which platform is the primary target, if not all are equally important?
+- Which specific browsers and minimum device capabilities must be supported?
+- Should controls and UI adapt between touch, keyboard/mouse, and gamepad?
+
 ## Visual direction
 
 - Reference sources and what to study:
@@ -29,13 +36,13 @@ Copy and complete this brief for each game fork. Keep project-specific choices h
 
 ## Technical choices
 
-- Target platforms and browsers:
+- Browser(s) and rendering requirements:
 - Engine / renderer:
 - Language and runtime:
 - If undecided, consider plain JavaScript ES modules + Three.js/WebGL 2 and a static-hostable build:
 - Coordinate axes and world units:
 - Quality/performance targets:
-- Target devices:
+- Minimum and recommended devices:
 
 ## World data and assets
 
