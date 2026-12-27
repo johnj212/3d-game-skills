@@ -19,6 +19,56 @@ Read [INITIAL_PROMPT.md](INITIAL_PROMPT.md) and adapt the bracketed design quest
 - `release-prep`: verify a branch before review or release
 - `github-issues`: convert confirmed findings into actionable GitHub issues
 
+## Free hosting options
+
+For a no-backend 3D browser game, these static hosts are the easiest starting points:
+
+- [Vercel](https://vercel.com/) - Hobby hosting is free for personal projects. It offers fast global delivery, HTTPS, custom domains, Git-based deployments, previews, and no-sign-up temporary deployments. It is a strong default for a React, Vite, or plain static build.
+- [Cloudflare Pages](https://pages.cloudflare.com/) - A free static hosting and global CDN option with Git deployments and custom domains. It is particularly attractive for large, public game assets and low-latency delivery.
+- [GitHub Pages](https://pages.github.com/) - Free static hosting directly from a public GitHub repository, with optional custom domains. It is the simplest option for an open-source, no-build game or a project already using GitHub Actions. Private repository publishing is limited by GitHub's account and plan rules.
+- [Netlify](https://www.netlify.com/) - A free personal tier with Git deployments, deploy previews, global CDN delivery, custom domains, HTTPS, and form/function services. It is useful if the game later needs serverless features.
+- [itch.io](https://itch.io/) - Free HTML5 game hosting with a game page, iframe embedding, ZIP uploads, downloads, and discovery. It is a good choice for demos and playtesting, especially when public marketing or donation support matters.
+- [Render](https://render.com/) - Static sites are available on a free tier, with managed TLS and custom domains. Static hosting is preferable to a free web service for a game with no backend, because free web services spin down when idle.
+- [Firebase Hosting](https://firebase.google.com/docs/hosting) - Free hosting is available through Google's no-cost tier. It is convenient for projects that may later use Firebase authentication, Firestore, Storage, or serverless functions.
+
+### Quick choice
+
+| Use case | Recommended starting point |
+|---|---|
+| Plain static files and simple automatic deployments | GitHub Pages or Cloudflare Pages |
+| Vite or framework-based build with previews | Vercel or Netlify |
+| Public game demo and discoverability | itch.io |
+| Large assets and global delivery | Cloudflare Pages |
+| An open-source project already on GitHub | GitHub Pages |
+| Potential Firebase backend later | Firebase Hosting |
+
+### Alternatives
+
+The following are also worth considering:
+
+- [Google Cloud Storage](https://cloud.google.com/storage/docs/hosting-static-website) for static objects and a CDN, depending on Google Cloud's pricing and free-tier eligibility.
+- [Amazon S3](https://docs.aws.amazon.com/AmazonS3/latest/userguide/WebsiteHosting.html) with CloudFront for a highly configurable AWS deployment.
+- [Azure Static Web Apps](https://azure.microsoft.com/products/app-service/static) for GitHub/Azure DevOps deployments and optional serverless APIs.
+- [Cloudinary](https://cloudinary.com/documentation) for hosted media, but not as a complete primary game host.
+- [Neocities](https://neocities.org/) for a tiny, free personal demo with deliberate size limits.
+- [Surge](https://surge.sh/) for a simple command-line static deployment.
+- [Replit](https://replit.com/) or [Glitch](https://glitch.com/) for quick experiments, though neither should be chosen for dependable public game hosting because of usage limits and service lifecycle rules.
+
+### Before choosing
+
+Check the provider's current limits for:
+
+- Repository privacy and build access
+- Deploy count, build minutes, bandwidth, and storage
+- Maximum file size and total payload size
+- Custom-domain and HTTPS support
+- CORS, caching, compression, and range-request behavior
+- Idle shutdown or cold starts
+- Commercial use and account eligibility
+- Terms that may change on a free tier
+
+For the most portable setup, keep the game in plain static files with relative paths and no runtime dependency on a particular host.
+
 ## Licensing
 
 Use only assets and code whose licences permit the intended use. Preserve copyright notices and credits. Record source, licence, and modifications for every imported asset.
