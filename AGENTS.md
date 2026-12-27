@@ -5,7 +5,7 @@ This file is the canonical, tool-neutral project guide. Codex and Antigravity re
 ## Start here
 
 1. Read `README.md`, `SETUP.md`, and `INITIAL_PROMPT.md`.
-2. Fill in `GAME_BRIEF.md` with the new game's setting, scope, visual direction, target platforms, and technical choices.
+2. Fill in `GAME_BRIEF.md` with the audience/age rating, content boundaries, story, starting location, first-slice map size, NPC needs, target platforms, and technical choices. If a choice is intentionally undecided, record that instead of silently inventing a costly scope.
 3. Confirm the current branch and worktree before editing. Preserve unrelated user changes.
 4. Build original game content. Do not copy commercial game names, stories, characters, missions, brands, logos, music, or assets.
 5. Use `.agents/skills/` for shared workflows. Claude Code uses the synchronized `.claude/skills/` mirror.
@@ -29,12 +29,19 @@ This file is the canonical, tool-neutral project guide. Codex and Antigravity re
 - For asset work, give generators compact specs and ask for counts, bounds, graph checks, and selected previews instead of rereading full output.
 - Run `tools/check_starter.py` for repository checks; run only the affected game tests during development, then the relevant full checks before reporting.
 - Summarize decisions and verification briefly; do not repeat unchanged project documentation in every response.
+- Build a tested vertical slice around the chosen start point before expanding the map, story, cast, or asset detail. Keep a concise handoff of current milestone, changed files, test evidence, open risks, and next step so work can continue across sessions without replaying the full history.
+- Use the main agent/model as the coordinator when the platform supports routing. It should choose the lowest-cost model and reasoning effort that can do each task reliably, escalating for ambiguous architecture, difficult debugging, safety/content review, or final integration.
+- Fan out only independent, bounded tasks when parallel work will save time or provide a genuinely fresh critique. Prefer a small number of workers (normally no more than two); give each an exact scope, expected output, and stop condition. Avoid duplicate repository scans, overlapping edits, and delegating a single continuous trace. Integrate and verify all results in the main context.
+- Treat model routing and worker limits as suggestions when a tool does not expose those controls; never imply that a model tier or token budget was enforced if it was not.
+- When a new need recurs, update the smallest applicable skill or script and its focused test. Do not create a new skill for a one-off task; synchronize the Claude mirror and update the skill index when a reusable workflow is added.
 
 ## Asset builder boundaries
 
 `tools/build_osm_assets.py` is an optional OpenStreetMap blockout generator for building ways and roads. It is not a terrain, finished architecture, interiors, traffic, collision, or production GIS pipeline. Terrain, detail, and engine-specific export must be selected and implemented for each fork.
 
 `tools/generate_floorplans.py` produces connected, rectangular home/flat layout JSON; `tools/export_floorplan_obj.py` exports wall/floor blockouts with door/window openings. Neither provides game-engine collision, working doors, walkable stairs, streaming, or complete enterable-game behavior.
+
+Blender is optional. Do not add it to the base setup or runtime requirements unless the selected asset workflow needs it. When used, keep procedural scripts and their pinned tool versions separate from the game's runtime; document install and headless commands in the Blender skill.
 
 ## Checks
 

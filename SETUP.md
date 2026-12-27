@@ -25,6 +25,8 @@ Install these only if your chosen engine or asset workflow needs them:
 
 Document exact versions and install steps in the fork's own `GAME_BRIEF.md` or README once selected. Avoid installing large tools before the project needs them.
 
+Blender is intentionally not a base dependency. If the brief selects Blender-based generation, follow the optional [`blender-assets` skill](.agents/skills/blender-assets/SKILL.md), pin a compatible Blender version, and run generation through Blender's bundled Python (for example, `blender --background --python tools/blender/build_asset.py`). Do not assume a system Python can import `bpy`, and do not install Blender's binary Python module into the starter kit just to run its checks.
+
 ### Suggested default for a browser game
 
 If the brief does not pick a stack, start with plain JavaScript ES modules and Three.js/WebGL 2, keep the game static-hostable, and use a local development server. Vendor or locally install the renderer so the shipped game does not depend on a third-party runtime URL. Add Node.js/Vite only if the project benefits from bundling, TypeScript, or a richer development server. Keep Python for optional asset-generation scripts. This is a starting recommendation, not a requirement; have the agent explain trade-offs before changing engines or adding large dependencies.
@@ -33,12 +35,6 @@ For an eventual no-build static project, Python's built-in server can serve file
 
 macOS:
 
-```sh
-
-Windows PowerShell can also run the full check suite with:
-
-```powershell
-py -3 tools\check_starter.py
 ```sh
 python3 -m http.server 8000
 ```
@@ -56,7 +52,7 @@ Open `http://localhost:8000/` in a WebGL 2-capable browser. The current skills r
 1. Fork this repository on GitHub and clone your fork.
 2. Open the fork root as the workspace in **one** coding agent.
 3. Read `AGENTS.md`, `SETUP.md`, `INITIAL_PROMPT.md`, and the relevant skill.
-4. Fill in `GAME_BRIEF.md`, then ask the agent to use it as the project brief and propose a playable vertical slice.
+4. Fill in `GAME_BRIEF.md` (including age/content rating, story type, player start, first map size, NPC needs, and an AI session budget), then ask the agent to use it as the project brief and propose a small playable vertical slice. Defer map/story expansion until that slice works.
 5. Run the local checks, or use `tools/check_starter.py` to run all checks together:
 
    macOS:
@@ -68,8 +64,7 @@ Open `http://localhost:8000/` in a WebGL 2-capable browser. The current skills r
    Windows PowerShell:
 
    ```powershell
-   py -3 -m unittest discover -s tools\tests -t .
-   py -3 tools\sync_skills.py --check
+   py -3 tools\check_starter.py
    ```
 
 6. If you want OSM blockout geometry, replace the example with a small bounding box for your chosen location:

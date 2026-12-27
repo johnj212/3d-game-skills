@@ -17,10 +17,13 @@ Cover:
 - Quality presets and dynamic resolution
 - Loading, caching, asset size, and deployment
 - Simulation, traffic, pedestrians, missions, input, camera, and HUD
+- NPC pathfinding, door/interior traversal, stuck-agent recovery, social/player interactions, and crowd performance
+- Story/mission continuity, dialogue state, branch reachability, age-rating fit, and content boundaries
 - Interior room graphs, doors, traversal, collision, occlusion, and streaming for enterable buildings
 - Browser and device support
 - Unit, browser, visual, and controller tests
 - Generated assets and source/licence records
+- Startup/developer prerequisites, optional heavy tools, first-playable-slice scope, and AI context/model-routing assumptions when relevant
 - Release and rollback procedures
 
 ## Verify

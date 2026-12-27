@@ -16,6 +16,10 @@ The shared project rules are in [AGENTS.md](AGENTS.md). Shared agent skills are 
 - `playtest`: play missions and game systems through browser automation
 - `input-controls`: implement a shared keyboard/mouse, touch, and gamepad input layer
 - `interior-layouts`: design connected, enterable home and apartment layouts
+- `narrative-design`: structure story arcs, mission flow, characters, and dialogue
+- `npc-simulation`: build NPC navigation, routines, and social/player interactions
+- `ai-orchestration`: budget context and decide when bounded parallel agents help
+- `blender-assets`: optional Blender-based procedural asset creation and export
 - `mobile-playtest`: test touch, orientation, interrupts, HUD, and mobile performance
 - `performance-capture`: capture repeatable benchmark evidence
 - `rebuild-assets`: build map/asset blockouts and regenerate derived runtime assets
@@ -32,6 +36,10 @@ python3 tools/check_starter.py
 ```
 
 On Windows PowerShell use `py -3 tools\check_starter.py`. The repository includes an OSM road/building blockout, home/flat floorplan JSON generator, and OBJ interior blockout exporter; it does not include a finished game engine, terrain package, or interactive interiors.
+
+Blender is optional and is not required by the starter checks. The Klosters reference project used Blender's Python API (`bpy`) for generated cars, people, and trees; see [`blender-assets`](.agents/skills/blender-assets/SKILL.md) for a portable, opt-in workflow. Install Blender only if the chosen game needs it.
+
+The initial brief now records intended age/content rating, story type, player spawn, and the first playable map footprint. It also captures NPC needs and an AI session budget. Build a compact, tested vertical slice first, then expand in deliberate phases. Use `narrative-design` and `npc-simulation` when those systems are in scope; use `ai-orchestration` to decide if parallel workers are worth their context and integration cost.
 
 ## Cross-platform map asset starter
 

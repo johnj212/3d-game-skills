@@ -2,7 +2,11 @@
 
 Build a polished, original GTA-inspired 3D open-world game for the browser.
 
-The setting is [SETTING]. The tone is [TONE]. The player goals are [GOALS]. The primary vehicle and movement types are [MOVEMENT]. The game should feel as impressive as a professional commercial 3D game production, while remaining achievable as a maintainable project.
+The setting is [SETTING], based on [REAL OR FICTIONAL LOCATION AND REFERENCES]. The player starts at [START LOCATION]. Build the first playable area to approximately [SIZE OR TRAVEL TIME], including [MUST-HAVE ROUTES / LANDMARKS / ACTIVITIES]; defer [LATER EXPANSION] until the core slice works.
+
+The intended audience is [PLAYER AGE RANGE / REGION / CONTENT RATING]. The tone is [TONE], with these content boundaries: [VIOLENCE, LANGUAGE, THEMES, AND OTHER LIMITS]. Set challenge, failure penalties, and accessibility for that audience; do not assume older players want more violence.
+
+The story type is [STORY TYPE OR NONE]. The central premise is [PREMISE], with [KEY CHARACTERS / RELATIONSHIPS / CHOICES]. The player goals are [GOALS]. The primary vehicle and movement types are [MOVEMENT]. The game should feel as impressive as a professional commercial 3D game production, while remaining achievable as a maintainable project.
 
 You have enough time to study references, create an end-to-end playable vertical slice, then spend most of the work looking at the result and improving it.
 
@@ -26,10 +30,16 @@ Before implementation, establish:
 - The setting and source references
 - Target browsers and target hardware
 - Required gameplay loop and missions
+- Intended age range, content rating region, tone, content boundaries, and challenge level
+- Story premise/type, key characters, relationships, and choice structure (or an explicit no-main-story choice)
+- Player start point, initial map footprint or travel time, first-slice landmarks/routes, and later expansion boundaries
+- NPC roles, navigation needs, and expected interactions with one another and the player
 - Which homes, flats, or other buildings are enterable, with their floorplan and traversal requirements
 - Technical stack and quality presets
 - Asset licence and credit requirements
 - Test, benchmark, and release procedures
+- Optional asset tools such as Blender, with exact versions and a reason to install them
+- AI session/token budget and rules for model/effort selection or parallel delegation, when supported by the chosen tool
 
 ## Engineering principles
 
@@ -50,10 +60,16 @@ Use the applicable repository skills:
 
 - `visual-check` for visible changes
 - `playtest` for gameplay, map, physics, vehicles, pedestrians, and missions
+- `narrative-design` for plot structure, mission flow, character continuity, and dialogue
+- `npc-simulation` for NPC pathfinding, doors, routines, and social/player interactions
 - `interior-layouts` for enterable homes/flats, room graphs, doors, windows, stairs, and engine integration
 - Use the floorplan generator and OBJ exporter for rectangular home/flat blockouts; wire openings, stairs, collision, streaming, and interactions into the selected engine
 - `mobile-playtest` for touch, HUD, responsive layout, interruption, and quality changes
 - `performance-capture` for rendering and loading work
 - `rebuild-assets` for map data or generated models, textures, terrain, and runtime assets
 - `audit-checklist` for broad project audits
+- `ai-orchestration` when deciding whether to parallelize work or route bounded tasks to lower-cost models
+- `blender-assets` only when Blender-based asset generation or cleanup is needed
 - `release-prep` before review or release
+
+Start with one small end-to-end playable slice around the chosen spawn point. Keep later map regions, missions, and high-detail assets out of scope until the slice is tested. Add scope in explicit increments; when a repeated need appears, decide whether it merits a reusable skill, script, or focused test before adding more instructions.

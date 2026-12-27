@@ -22,6 +22,8 @@ Where the project supports it, verify:
 - Story missions and side activities
 - Vehicles, route following, collisions, damage, and recovery
 - Pedestrians and traffic for invalid positions or stuck actors
+- NPC routes from spawn to destinations and back, including blocked routes, doors, stairs, narrow passages, crowds, and recovery from unreachable goals
+- NPC-to-NPC and NPC-to-player interactions, repeated triggers, cancellation, mission-state changes, and save/load behavior
 - Input, camera, HUD, pause, save, load, arrest/death/reset, and return to control
 - Enterable buildings: exterior entry/exit, room routes, doors, wall/floor/ceiling collision, stairs, streaming, and mission-state preservation
 - Mission targets, rewards, timers, and failure conditions
