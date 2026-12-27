@@ -75,3 +75,5 @@ For input changes, use `input-controls` to implement device-independent actions 
 ## Agent skill format
 
 `.agents/skills/<skill-name>/SKILL.md` is the canonical copy for Codex and Antigravity. `.claude/skills/<skill-name>/SKILL.md` mirrors it for Claude Code. Run `tools/sync_skills.py --check` to detect drift.
+
+Keep these instructions and selected skill files inside the game repository that the coding agent opens. If a game uses a separate repo, copy the chosen files into its root `.agents/skills/` and `.claude/skills/` trees, copy required scripts/tests with their setup notes, and record this starter kit's source URL and pinned commit. A URL or nested submodule by itself is not a reliable skill-discovery mechanism.

@@ -93,6 +93,8 @@ Treat age and rating as design constraints, not as proof of legal age verificati
 
 ## AI workflow and project growth
 
+- Starter-kit source URL and pinned commit:
+- Where selected instructions, skills, and tools are installed in the game repository:
 - Session or token budget, if the chosen AI tool exposes one:
 - AI rate/hourly limits and known reset time (or mark unknown):
 - Preapproved fallback AI model/tool if the primary quota is exhausted, and which project data it may receive:

@@ -49,11 +49,19 @@ Open `http://localhost:8000/` in a WebGL 2-capable browser. The current skills r
 
 ## First run
 
-1. Fork this repository on GitHub and clone your fork.
+1. Fork this repository on GitHub and clone your fork. This repository is currently private, so the owner must grant you access; check organization policy if the fork option is unavailable. For public use, the owner must make an accessible template/copy or change repository visibility.
 2. Open the fork root as the workspace in **one** coding agent.
-3. Read `AGENTS.md`, `SETUP.md`, `INITIAL_PROMPT.md`, and the relevant skill.
+3. Keep `AGENTS.md`, `GAME_BRIEF.md`, and the selected skills in the fork's root. Read `AGENTS.md`, `SETUP.md`, `INITIAL_PROMPT.md`, and the relevant skill. This keeps the instructions inside the workspace where the coding agent can discover them.
 4. Fill in `GAME_BRIEF.md` (including age/content rating, story type, player start, first map size, NPC needs, AI/compute limits, and permissions). Before implementation, have the agent present an itemized permission request for the planned slice: workspace paths, commands, network hosts, browser/local services, installs, and Git actions. Choose which specific capabilities are interactive or auto-approved if the tool supports it; set a maximum unattended duration/iteration count and stop conditions. Record visible or unknown AI quotas and GitHub runner limits, and agree on local fallback checks and how to resume after capacity runs out. Defer map/story expansion until the slice works.
-5. Run the local checks, or use `tools/check_starter.py` to run all checks together:
+5. Optionally add the original starter-kit repository as an upstream remote so you can review future skill/tool improvements:
+
+   ```sh
+   git remote add upstream https://github.com/johnj212/3d-game-skills.git
+   git fetch upstream
+   ```
+
+   Keep `origin` pointed to your game fork. Review upstream changes and selectively bring over relevant skills, scripts, and setup updates; do not overwrite your game's brief or implementation. Record the starter-kit source commit in your game README.
+6. Run the local checks, or use `tools/check_starter.py` to run all checks together:
 
    macOS:
 
@@ -67,7 +75,7 @@ Open `http://localhost:8000/` in a WebGL 2-capable browser. The current skills r
    py -3 tools\check_starter.py
    ```
 
-6. If you want OSM blockout geometry, replace the example with a small bounding box for your chosen location:
+7. If you want OSM blockout geometry, replace the example with a small bounding box for your chosen location:
 
    macOS:
 
@@ -83,7 +91,7 @@ Open `http://localhost:8000/` in a WebGL 2-capable browser. The current skills r
 
    This queries the public Overpass API. For repeatability and to avoid repeated downloads, save an Overpass JSON extract and pass it with `--input path/to/extract.json`.
 
-7. To create an engine-neutral floorplan for a home or a multi-unit apartment building:
+8. To create an engine-neutral floorplan for a home or a multi-unit apartment building:
 
    macOS:
 
@@ -108,6 +116,8 @@ Open `http://localhost:8000/` in a WebGL 2-capable browser. The current skills r
 ## Use with Codex, Antigravity, or Claude Code
 
 The repository avoids requiring a particular agent or subscription. Use one tool at a time against the same Git worktree; do not run multiple agents that edit the same files concurrently unless their changes are isolated.
+
+If you keep game code in a separate repository, copy the selected instructions and skills into that repository's root. A remote URL or a nested submodule alone does not guarantee automatic skill discovery. Keep the source repository URL and pinned commit in your project docs so future updates can be reviewed and imported selectively.
 
 | Tool | Shared instructions | Skills |
 |---|---|---|

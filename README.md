@@ -10,6 +10,23 @@ See [SETUP.md](SETUP.md) for prerequisites, a first-run checklist, Windows/macOS
 
 The shared project rules are in [AGENTS.md](AGENTS.md). Shared agent skills are in [.agents/skills/](.agents/skills/); Claude Code's copy is mirrored under [.claude/skills/](.claude/skills/).
 
+## Use this repo in a game project
+
+**Recommended:** fork this repository for one game and use that fork as the game's working repository. Keep `AGENTS.md`, `GAME_BRIEF.md`, and the selected `.agents/skills/` files at the game repo root so the coding agent can discover and follow them. Build the game's code, tests, assets, and README in that fork.
+
+This repository is currently private. Only users with access can view or fork it (and private forking may depend on organization settings). To let people outside the authorized group use it, the owner must grant access or publish/distribute an accessible template or copy.
+
+When working from a fork, keep `origin` pointed at the game fork and optionally add this repository as `upstream` to receive starter-kit improvements:
+
+```sh
+git remote add upstream https://github.com/johnj212/3d-game-skills.git
+git fetch upstream
+```
+
+Review upstream changes and bring over only the relevant skill, setup, or script updates; do not blindly merge starter-kit changes over game-specific work. Record the upstream URL and the source commit in the game repo's README or brief.
+
+If the game must live in a separate repository, do not rely on a URL alone: most coding agents cannot automatically load skills from an unrelated remote repository. Copy the selected skills into the game repo's root `.agents/skills/` and `.claude/skills/` trees, copy any required tools/tests and their setup notes, and add a short source URL/commit reference to its `AGENTS.md` or README. Keep only the workflows the game actually needs, then run the local mirror check.
+
 ## Core skills
 
 - `visual-check`: inspect still frames and consecutive frames for visual and motion defects
