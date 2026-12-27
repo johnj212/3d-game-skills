@@ -1,12 +1,14 @@
 # 3D Game Skills
 
-A reusable prompt and skill library for building polished, original GTA-inspired 3D games in the browser.
+A forkable AI-assisted starter kit for building polished, original GTA-inspired 3D games in the browser.
 
 This project is not tied to a specific map or setting. Keep all generated art, stories, characters, vehicles, interfaces, and brands original. A user prompt should supply the setting, genre, story, technical stack, and quality targets.
 
 ## Start
 
-Read [INITIAL_PROMPT.md](INITIAL_PROMPT.md) and adapt the bracketed design questions. For agent workflows, use the skills in [.claude/skills/](.claude/skills/).
+See [SETUP.md](SETUP.md) for prerequisites, a first-run checklist, Windows/macOS commands, and setup for Codex, Antigravity, and Claude Code. Fill in [GAME_BRIEF.md](GAME_BRIEF.md), then adapt [INITIAL_PROMPT.md](INITIAL_PROMPT.md) to your game.
+
+The shared project rules are in [AGENTS.md](AGENTS.md). Shared agent skills are in [.agents/skills/](.agents/skills/); Claude Code's copy is mirrored under [.claude/skills/](.claude/skills/).
 
 ## Core skills
 
@@ -14,10 +16,39 @@ Read [INITIAL_PROMPT.md](INITIAL_PROMPT.md) and adapt the bracketed design quest
 - `playtest`: play missions and game systems through browser automation
 - `mobile-playtest`: test touch, orientation, interrupts, HUD, and mobile performance
 - `performance-capture`: capture repeatable benchmark evidence
-- `rebuild-assets`: regenerate derived assets instead of hand-editing generated output
+- `rebuild-assets`: build map/asset blockouts and regenerate derived runtime assets
 - `audit-checklist`: perform a repeatable readiness and risk audit
 - `release-prep`: verify a branch before review or release
 - `github-issues`: convert confirmed findings into actionable GitHub issues
+
+## Quick check
+
+The OSM builder and tests need Python 3.10+ and no third-party packages:
+
+```sh
+python3 -m unittest discover -s tools/tests -t .
+python3 tools/sync_skills.py --check
+```
+
+On Windows PowerShell use `py -3` instead of `python3`. The OSM generator is an initial road/building blockout only; the repository does not include a finished game engine or terrain package.
+
+## Cross-platform map asset starter
+
+The [`rebuild-assets` skill](.claude/skills/rebuild-assets/SKILL.md) now includes a Python starter that downloads bounded OpenStreetMap building/road geometry and exports OBJ blockout meshes. It uses only Python's standard library and runs on Windows and macOS. It is a starting point for a map pipeline, not a complete terrain or finished-building generator.
+
+Example (replace the bounding box with your game's area):
+
+```sh
+python3 tools/build_osm_assets.py --bbox 46.85,9.85,46.89,9.90 --out build/map
+```
+
+On Windows PowerShell:
+
+```powershell
+py -3 tools\build_osm_assets.py --bbox 46.85,9.85,46.89,9.90 --out build\map
+```
+
+See the skill for offline-input mode, tests, output files, map attribution, and the pipeline's limitations.
 
 ## Free hosting options
 

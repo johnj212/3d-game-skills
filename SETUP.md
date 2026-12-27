@@ -1,0 +1,118 @@
+# Fork and setup guide
+
+This repository is an AI-assisted game-building starter kit: a prompt, shared agent rules, repeatable skills, a small OpenStreetMap blockout builder, and its tests. It does **not** include a finished game, a selected engine, terrain data, or production-ready assets. Choose those for your game in `GAME_BRIEF.md`.
+
+## Required to use this starter kit
+
+- A Windows 10/11 or macOS computer
+- Git
+- Python 3.10 or newer (`python3` on macOS; `py -3` on Windows)
+- One supported AI coding tool: Codex, Antigravity, or Claude Code
+- Internet access only when downloading map data or installing/updating the AI tool
+
+The included map blockout builder and unit tests use only Python's standard library. No Python packages, Node.js, Blender, API key, or shell-specific setup is required for those checks. Overpass downloads do require an internet connection and remain subject to the public service's usage limits.
+
+## Optional tools for the game fork
+
+Install these only if your chosen engine or asset workflow needs them:
+
+- A current Node.js LTS release and npm for JavaScript game tooling, local development servers, browser automation, or build tools
+- Blender LTS for procedural modeling, mesh cleanup, and export
+- A browser with WebGL 2 support (Chrome, Edge, Firefox, or Safari) for browser builds
+- Playwright and its browser runtime for automated screenshots and interaction tests
+- GIS utilities such as QGIS or GDAL when preparing elevation rasters, large map extracts, or coordinate transforms
+- A game engine/editor if the project is not a custom browser game
+
+Document exact versions and install steps in the fork's own `GAME_BRIEF.md` or README once selected. Avoid installing large tools before the project needs them.
+
+### Suggested default for a browser game
+
+If the brief does not pick a stack, start with plain JavaScript ES modules and Three.js/WebGL 2, keep the game static-hostable, and use a local development server. Vendor or locally install the renderer so the shipped game does not depend on a third-party runtime URL. Add Node.js/Vite only if the project benefits from bundling, TypeScript, or a richer development server. Keep Python for optional asset-generation scripts. This is a starting recommendation, not a requirement; have the agent explain trade-offs before changing engines or adding large dependencies.
+
+For an eventual no-build static project, Python's built-in server can serve files during local development:
+
+macOS:
+
+```sh
+python3 -m http.server 8000
+```
+
+Windows PowerShell:
+
+```powershell
+py -3 -m http.server 8000
+```
+
+Open `http://localhost:8000/` in a WebGL 2-capable browser. The current skills repository itself does not contain a game page to launch.
+
+## First run
+
+1. Fork this repository on GitHub and clone your fork.
+2. Open the fork root as the workspace in **one** coding agent.
+3. Read `AGENTS.md`, `SETUP.md`, `INITIAL_PROMPT.md`, and the relevant skill.
+4. Fill in `GAME_BRIEF.md`, then ask the agent to use it as the project brief and propose a playable vertical slice.
+5. Run the local checks:
+
+   macOS:
+
+   ```sh
+   python3 -m unittest discover -s tools/tests -t .
+   python3 tools/sync_skills.py --check
+   ```
+
+   Windows PowerShell:
+
+   ```powershell
+   py -3 -m unittest discover -s tools\tests -t .
+   py -3 tools\sync_skills.py --check
+   ```
+
+6. If you want OSM blockout geometry, replace the example with a small bounding box for your chosen location:
+
+   macOS:
+
+   ```sh
+   python3 tools/build_osm_assets.py --bbox SOUTH,WEST,NORTH,EAST --out build/map
+   ```
+
+   Windows PowerShell:
+
+   ```powershell
+   py -3 tools\build_osm_assets.py --bbox SOUTH,WEST,NORTH,EAST --out build\map
+   ```
+
+   This queries the public Overpass API. For repeatability and to avoid repeated downloads, save an Overpass JSON extract and pass it with `--input path/to/extract.json`.
+
+## Use with Codex, Antigravity, or Claude Code
+
+The repository avoids requiring a particular agent or subscription. Use one tool at a time against the same Git worktree; do not run multiple agents that edit the same files concurrently unless their changes are isolated.
+
+| Tool | Shared instructions | Skills |
+|---|---|---|
+| OpenAI Codex | Root `AGENTS.md` | `.agents/skills/` |
+| Google Antigravity | Root `AGENTS.md` | `.agents/skills/` |
+| Claude Code | Root `CLAUDE.md`, which imports `AGENTS.md` | `.claude/skills/` |
+
+The common `SKILL.md` files use the Agent Skills format. Codex and Antigravity discover the canonical `.agents/skills/` tree. Claude Code discovers the mirrored `.claude/skills/` tree. If a skill is edited, synchronize and verify the mirror:
+
+```sh
+python3 tools/sync_skills.py
+python3 tools/sync_skills.py --check
+```
+
+On Windows, replace `python3` with `py -3`. See the current official [Codex instructions](https://developers.openai.com/codex/guides/agents-md/), [Codex skills](https://developers.openai.com/codex/skills/), [Antigravity rules](https://antigravity.google/docs/rules/), [Antigravity skills](https://antigravity.google/docs/skills/), [Claude Code memory](https://code.claude.com/docs/en/memory), and [Claude Code skills](https://code.claude.com/docs/en/skills).
+
+## Privacy and credentials
+
+- Do not put API keys or account credentials in prompts, game assets, or tracked config. Use each agent's secure sign-in and environment variables for any game service.
+- Review public map providers' terms and attribution before publishing. The included builder writes an attribution notice for OSM-derived output.
+- Do not upload private code, player data, or secrets to unapproved third-party services.
+- Public Overpass endpoints can rate-limit or change availability; cached input data or a project-approved provider may be more reliable.
+
+## Before sharing a fork
+
+- Replace the example brief with the game's own setting and requirements.
+- Add the selected engine's actual setup, run, test, and build commands.
+- Add or choose terrain/elevation, collision, roads, building detail, and LOD workflows.
+- Check source-data attribution, licence compatibility, platform limits, and generated download size.
+- Test the clean-clone setup on Windows and macOS; commands documented here have not been run on Windows in this environment.

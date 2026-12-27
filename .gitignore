@@ -1,0 +1,16 @@
+# Generated asset exports and local tooling
+/build/
+/dist/
+/node_modules/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local secrets and editor state
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+.vscode/
