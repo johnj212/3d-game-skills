@@ -47,10 +47,15 @@ Treat age and rating as design constraints, not as proof of legal age verificati
 
 - Reference sources and what to study:
 - Time of day, weather, season:
-- Art style and quality targets:
+- Art style and quality targets (aim for the highest fidelity practical on the selected platforms; state an aspirational stretch goal separately from verified capability):
+- Visual references that define the quality bar (including target location imagery and what must remain original):
+- Hero assets that must not ship as primitive blockouts:
+- Approximate high-detail player/spawn bubble (default: 150 m):
+- Renderer features required or desired, with supported fallbacks by target platform (environment lighting, tone mapping, shadows, bloom, fog, water, and surface variation):
 - Required world detail (terrain, roads, houses/flats, interiors, foliage):
 - Which buildings are enterable, and what home/flat layouts, floor counts, shared areas, and interior detail are needed:
 - What should be procedural vs hand-authored:
+- Visual critique gate before expanding beyond the first playable area (default: fresh top-10 critique, verify findings, rebuild weak assets, and recapture):
 
 ## Technical choices
 
@@ -58,9 +63,35 @@ Treat age and rating as design constraints, not as proof of legal age verificati
 - Engine / renderer:
 - Language and runtime:
 - If undecided, consider plain JavaScript ES modules + Three.js/WebGL 2 and a static-hostable build:
+- WebGPU support and fallback renderer, if applicable:
 - Coordinate axes and world units:
 - Quality/performance targets:
 - Minimum and recommended devices:
+- Device/browser used to verify the flagship target and low-preset fallback:
+- Geometry/texture compression and import compatibility (for example Meshopt or Draco, KTX2/BasisU):
+- Runtime external API request budget (default: zero):
+
+## Visual-first scope and performance gates
+
+Build and review the first playable slice before growing the map. These defaults can be changed to fit the game, but record the reason and the replacement acceptance criteria here.
+
+1. **Look-dev showcase:** Approximately 250 m around spawn by default. Complete the representative hero assets and close/wide visual review for the actual core loop. For an open-world driving/pedestrian game, the default showcase includes a detailed enterable safehouse, one hero car, one rigged character, realistic local terrain/roads/curbs/foliage, lighting, and sky. Do not build the outer map until a fresh reviewer has identified the ten weakest visual elements, those findings have been checked, weak assets rebuilt, and the quality/performance evidence reviewed.
+2. **Streaming world:** Expand to the map extent specified above (up to a 2 km radius when selected). Use roughly 250 m chunks, three LOD tiers, and distant impostors or engine equivalents; preserve the approved close-up quality.
+3. **Missions, audio, and polish:** Add missions/story, soundscape, and final platform/controller tuning; rerun visual and performance checks.
+
+Default mobile targets (compressed transfer size for the initial playable slice):
+
+| Measure | Default target | Record |
+|---|---:|---|
+| Flagship mobile performance | Sustained 60 fps | Physical device, OS/browser version, scene, quality preset, run duration, and frame-time percentiles |
+| Low-preset mobile performance | 30+ fps | Lowest supported device/browser and the same test conditions |
+| Initial playable download | ≤ 12 MB | Compressed transferred bytes before the first playable slice; identify streamed assets separately |
+| Representative visible scene | ≤ 100 draw calls | Scene/view, quality preset, renderer, and capture method |
+| Representative visible scene | ≤ 250,000 triangles | Scene/view, quality preset, renderer, and capture method |
+| Device pixel ratio | Capped; dynamic scaling when needed | Maximum DPR and observed scaling behavior |
+| Runtime external API dependencies | 0 by default | Any exception, host, user approval, failure behavior, and effect on core play |
+
+Treat these as targets until measured. Do not claim a target is met from a still frame, desktop-only run, or software renderer. High-cost features such as cascaded shadows and bloom must be measured on target devices and adapted through quality presets without abandoning the agreed visual bar.
 
 ## World data and assets
 

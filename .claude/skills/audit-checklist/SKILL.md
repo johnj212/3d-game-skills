@@ -15,7 +15,9 @@ Cover:
 
 - Rendering and shader/material setup
 - Quality presets and dynamic resolution
+- Visual reference match, hero-asset finish, close-up and wide views, and whether the current phase gate is met before scope expansion
 - Loading, caching, asset size, and deployment
+- Measured mobile frame-time, initial playable payload, representative draw calls/triangles, pixel-ratio behavior, and runtime network dependencies against the brief's targets
 - Simulation, traffic, pedestrians, missions, input, camera, and HUD
 - NPC pathfinding, door/interior traversal, stuck-agent recovery, social/player interactions, and crowd performance
 - Story/mission continuity, dialogue state, branch reachability, age-rating fit, and content boundaries

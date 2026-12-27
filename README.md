@@ -2,7 +2,7 @@
 
 A forkable AI-assisted starter kit for building polished, original GTA-inspired 3D games in the browser.
 
-This project is not tied to a specific map or setting. Keep all generated art, stories, characters, vehicles, interfaces, and brands original. A user prompt should supply the setting, genre, story, technical stack, and quality targets.
+This project is not tied to a specific map or setting. Keep all generated art, stories, characters, vehicles, interfaces, and brands original. Its quality north star comes from the original game brief: make work that would impress a professional, study real references, then spend most of the effort inspecting and improving the result. Aim for the highest fidelity practical on selected platforms, while treating ambitious photorealism as a measured stretch goal rather than a claim. The initial prompt sets a hard hero-asset bar, measurable mobile budgets, and a visual-first showcase gate before world expansion.
 
 ## Start
 
@@ -56,7 +56,7 @@ On Windows PowerShell use `py -3 tools\check_starter.py`. The repository include
 
 Blender is optional and is not required by the starter checks. The Klosters reference project used Blender's Python API (`bpy`) for generated cars, people, and trees; see [`blender-assets`](.agents/skills/blender-assets/SKILL.md) for a portable, opt-in workflow. Install Blender only if the chosen game needs it.
 
-The initial brief now records intended age/content rating, story type, player spawn, first playable map footprint, NPC needs, AI/compute budgets, and requested tool permissions. Before a long unattended run, ask for an itemized, least-privilege permission plan, explicit auto-approval choices where supported, and time/iteration limits. The `ai-orchestration` skill also explains how to checkpoint and resume if AI quotas or GitHub runner capacity run out, without blind retries or unapproved paid fallbacks. Build a compact, tested vertical slice first, then expand in deliberate phases. Use `narrative-design` and `npc-simulation` when those systems are in scope; use `ai-orchestration` to decide if parallel workers are worth their context and integration cost.
+The initial brief now records intended age/content rating, story type, player spawn, first playable map footprint, NPC needs, AI/compute budgets, requested tool permissions, visual quality gates, and measurable mobile budgets. Before a long unattended run, ask for an itemized, least-privilege permission plan, explicit auto-approval choices where supported, and time/iteration limits. The `ai-orchestration` skill also explains how to checkpoint and resume if AI quotas or GitHub runner capacity run out, without blind retries or unapproved paid fallbacks. Build and visually approve the compact showcase before map expansion. Use `narrative-design` and `npc-simulation` when those systems are in scope; use `ai-orchestration` to decide if parallel workers are worth their context and integration cost.
 
 ## Optional / experimental free asset resources
 

@@ -1,6 +1,6 @@
 # Initial prompt
 
-Build a polished, original GTA-inspired 3D open-world game for the browser.
+Build a browser-playable, original 3D open-world game inspired by the freedom and scope of the genre, aiming for the highest visual fidelity achievable on the target devices in `GAME_BRIEF.md`. Make the result ambitious enough to impress a professional game developer, within the real limits of the chosen platforms. For late-2026 flagship mobile browsers, treat GTA 6-level photoreal lighting, materials, and atmosphere as a stretch goal: push real-time WebGPU or WebGL 2 as far as measured device budgets allow. This is an aspiration, not a claim that every browser/device supports the same renderer or quality. Keep an appropriate tested fallback for the chosen platforms. Treat commercial games as quality references only; do not copy their protected content.
 
 The setting is [SETTING], based on [REAL OR FICTIONAL LOCATION AND REFERENCES]. The player starts at [START LOCATION]. Build the first playable area to approximately [SIZE OR TRAVEL TIME], including [MUST-HAVE ROUTES / LANDMARKS / ACTIVITIES]; defer [LATER EXPANSION] until the core slice works.
 
@@ -20,14 +20,42 @@ You have enough time to study references, create an end-to-end playable vertical
 
 - Make creative decisions without waiting for trivial approvals.
 - Start with a rough playable version, then refine rendering, scale, layout, motion, lighting, and interaction.
-- Use reference photography and real-world observations for architecture, terrain, roads, vegetation, vehicles, weather, and atmosphere.
+- Study reference photography and real-world observations before building; compare architecture, terrain, roads, vegetation, vehicles, weather, and atmosphere against those references.
+- Once the game works end to end, spend most of the remaining effort looking closely at what was made and improving it. Use quick previews while iterating, inspect full-size close-ups and wide views, and reserve time for a sharp final render and review.
 - Create an original world, story, characters, music, vehicles, shops, and interface. Do not copy a named commercial game, brand, logo, mission, or copyrighted asset.
 - Judge the result visually, not only through tests. Render close-ups and wide views.
 - Check consecutive frames for shimmer, popping, z-fighting, sliding, teleporting, and unstable animation.
 - Play the game with real keyboard, touch, controller, and scripted input where available.
 - Fix the weakest obvious defect, verify the fix, and repeat.
-- Treat completion as a first draft. Request or perform a fresh expert critique, then make a second full pass.
+- Treat the first apparently complete result as a first draft. For major visual gates, have a fresh picky reviewer critique the frames, then make another full pass; rebuild a weak asset or system if repeated tweaks do not fix it.
 - Leave a short honest report covering what changed, what remains weak, and what could not be checked.
+
+## Hard visual bar
+
+- Do not use programmer-art primitives (`BoxGeometry`, `ConeGeometry`, `SphereGeometry`, or equivalents) as finished hero architecture, vehicles, characters, or trees. Simple blockouts are allowed only as temporary graybox placeholders; replace them before a visual gate or release.
+- Build distinctive hero assets as sculpted, beveled, well-proportioned models with close-up detail appropriate to their camera distance. For a driving/pedestrian game, this can include vehicle wheel wells, interiors, and clearcoat; layered branching trees; architectural kits; and a detailed, enterable hero building. Use headless Blender when it is the right tool, or vetted assets with compatible licences (for example CC0 PBR libraries). Record source, licence, attribution, and modifications.
+- For browser-delivered glTF assets, use Meshopt or Draco geometry compression and KTX2/BasisU PBR textures where the selected runtime/importer supports them. Validate loading on target devices and measure the shipped result; do not trade compatibility or visible quality for a compression checkbox.
+- Target a coherent, physically grounded lighting/material pipeline. In Three.js, use PMREM-backed environment lighting (`scene.environment`) and `ACESFilmicToneMapping`; use equivalent features in other engines. Use near-camera cascaded shadows, restrained selective bloom, animated normal-mapped water where water is present, height-aware/aerial fog, and varied road roughness or wetness where appropriate. Profile effects and scale them through quality presets rather than silently exceeding the device budget.
+- Study reference imagery for the chosen location before building. Put close-up detail where players can see it: by default, a roughly 150 m bubble around the spawn/player with curbs, sidewalks, guardrails, lamps, markings, signage, fences, vegetation, recessed windows, roof overhangs, and interior furnishings as appropriate. Do not spend equivalent detail on distant scenery.
+- For a larger open world, use streamed chunks (250 m tiles by default), three LOD tiers, and distant impostors or equivalent. Adjust tile size to the brief and verify seams, transitions, and memory use.
+
+## Phased visual-first build order
+
+Do not expand the map or feature set ahead of the visual quality gates.
+
+1. **Phase 1 — Look-dev showcase:** Build only the first playable area, approximately 250 m around spawn by default. Deliver representative hero assets, local terrain/roads/foliage, lighting, and sky. For a driving/pedestrian game, the representative set is a detailed safehouse with enterable interior, one hero vehicle, and one rigged character; adapt this to the brief's actual core loop. Render close-up and wide views. A fresh reviewer should list the ten most fake/amateur-looking elements; verify the critique, rebuild the weakest assets, and repeat. Do not begin the outer map until this gate passes and performance targets have evidence.
+2. **Phase 2 — Streaming world:** Expand only toward the map extent requested in the brief (up to a 2 km radius when that is the target). Add chunk streaming, LODs, distant impostors, traffic, and pedestrians as needed. Preserve Phase 1 visual quality and remeasure frame-time, memory, and payload budgets.
+3. **Phase 3 — Missions, audio, and polish:** Add story and missions, ambient/engine sound, and final mobile/controller tuning. Retest the representative visual and performance scenes after integration.
+
+## Mobile efficiency targets
+
+Use these as default acceptance targets unless the completed brief records a justified alternative. They are goals to measure, not assumed results:
+
+- Sustain 60 fps on a named flagship mobile device/browser; achieve at least 30 fps on the named low-tier device/browser using the Low preset. Test physical devices where possible and label emulation/software rendering honestly.
+- Keep the initial playable download at or below 12 MB compressed; load later world chunks on demand.
+- Keep the representative visible scene at or below 100 draw calls and 250,000 visible triangles.
+- Cap device pixel ratio and use dynamic resolution or other measured quality scaling where needed.
+- Make zero runtime external API requests. Package or explicitly consent to any runtime-hosted content; do not make core play depend on an external service.
 
 ## Required deliverables
 
@@ -42,6 +70,7 @@ Before implementation, establish:
 - NPC roles, navigation needs, and expected interactions with one another and the player
 - Which homes, flats, or other buildings are enterable, with their floorplan and traversal requirements
 - Technical stack and quality presets
+- Visual fidelity target and references, hero-asset bar, phased quality gates, named device/browser targets, and measurable performance budgets
 - Asset licence and credit requirements
 - Test, benchmark, and release procedures
 - Optional asset tools such as Blender, with exact versions and a reason to install them

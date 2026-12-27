@@ -13,6 +13,10 @@ This file is the canonical, tool-neutral project guide. Codex and Antigravity re
 ## Engineering and quality
 
 - Make small, relevant changes and follow the chosen engine's existing patterns.
+- Aim for the highest visual fidelity practical on the brief's target platforms; keep aspirational references distinct from measured results.
+- Do not ship primitive blockouts as hero architecture, vehicles, characters, or trees. Temporary grayboxing is acceptable only until the relevant visual gate.
+- Follow the visual-first phase gates in `INITIAL_PROMPT.md` and `GAME_BRIEF.md`: finish and critique the spawn-area showcase before expanding the world; preserve its quality and remeasure costs during expansion.
+- Use the brief's measurable frame-rate, payload, draw-call, triangle, and runtime-network targets. Record evidence on named target devices and browsers; never present an unmeasured budget as achieved.
 - Keep geographic source data, generators, and generated runtime files distinct.
 - Record every external source, licence, attribution, date/release, region, and modification.
 - Do not hand-edit generated assets; update the generator and rebuild.
