@@ -54,6 +54,8 @@ This file is the canonical, tool-neutral project guide. Codex and Antigravity re
 
 Blender is optional. Do not add it to the base setup or runtime requirements unless the selected asset workflow needs it. When used, keep procedural scripts and their pinned tool versions separate from the game's runtime; document install and headless commands in the Blender skill.
 
+When a selected workflow requires Blender, do not assume `blender` is on `PATH`. Run `tools/find_blender.py`, which checks an explicit `BLENDER_EXECUTABLE`, `PATH`, and common Windows, macOS, and Linux locations. If Blender is missing, suggest the official download for the current OS and request approval before installing; never silently skip the required asset step or switch workflows without approval.
+
 ## Checks
 
 Run the portable repository checks:

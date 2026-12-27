@@ -107,6 +107,9 @@ Treat these as targets until measured. Do not claim a target is met from a still
 ## Setup and verification
 
 - Required software and exact versions:
+- Blender role for this game (required / recommended / not needed), with reason:
+- Blender executable path and detected version (use `tools/find_blender.py`; do not assume it is on PATH):
+- If required Blender is absent, approved installation plan or user-approved alternative asset workflow:
 - Install / first-run commands for Windows:
 - Install / first-run commands for macOS:
 - Optional asset tools (for example Blender), why they are needed, and exact versions:

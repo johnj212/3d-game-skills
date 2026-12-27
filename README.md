@@ -46,7 +46,7 @@ If the game must live in a separate repository, do not rely on a URL alone: most
 
 ## Quick check
 
-The included scripts and checks need Python 3.10+ and no third-party packages:
+The included scripts and checks need Python 3.10+ and no third-party packages. `tools/find_blender.py` detects Blender via `BLENDER_EXECUTABLE`, `PATH`, and common platform install paths; it is a check only and never installs software.
 
 ```sh
 python3 tools/check_starter.py
@@ -54,7 +54,7 @@ python3 tools/check_starter.py
 
 On Windows PowerShell use `py -3 tools\check_starter.py`. The repository includes an OSM road/building blockout, home/flat floorplan JSON generator, and OBJ interior blockout exporter; it does not include a finished game engine, terrain package, or interactive interiors.
 
-Blender is optional and is not required by the starter checks. The Klosters reference project used Blender's Python API (`bpy`) for generated cars, people, and trees; see [`blender-assets`](.agents/skills/blender-assets/SKILL.md) for a portable, opt-in workflow. Install Blender only if the chosen game needs it.
+Blender is optional and is not required by the starter checks. The original reference game used Blender's Python API (`bpy`) for generated vehicles, people, and trees; see [`blender-assets`](.agents/skills/blender-assets/SKILL.md) for a portable workflow and `tools/find_blender.py` for cross-platform executable discovery. Install Blender only if the chosen game needs it.
 
 The initial brief now records intended age/content rating, story type, player spawn, first playable map footprint, NPC needs, AI/compute budgets, requested tool permissions, visual quality gates, and measurable mobile budgets. Before a long unattended run, ask for an itemized, least-privilege permission plan, explicit auto-approval choices where supported, and time/iteration limits. The `ai-orchestration` skill also explains how to checkpoint and resume if AI quotas or GitHub runner capacity run out, without blind retries or unapproved paid fallbacks. Build and visually approve the compact showcase before map expansion. Use `narrative-design` and `npc-simulation` when those systems are in scope; use `ai-orchestration` to decide if parallel workers are worth their context and integration cost.
 
